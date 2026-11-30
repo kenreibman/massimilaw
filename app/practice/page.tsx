@@ -142,7 +142,7 @@ export default function PracticeAreasPage() {
             className="mt-6 max-w-3xl text-lg leading-relaxed"
             style={{ opacity: 0.8 }}
           >
-            For over two decades, our New York attorneys have represented workers
+            For over 15 years, our New York attorneys have represented workers
             facing discrimination and harassment, and individuals whose civil rights
             have been violated by police and government agencies. We've recovered
             over $12 million for our clients across Manhattan, Brooklyn, Queens,
@@ -205,7 +205,7 @@ export default function PracticeAreasPage() {
       <section className="relative z-10 px-5 py-12">
         <div className="mx-auto max-w-4xl">
           <div
-            className="grid gap-8 border-y py-12 md:grid-cols-3"
+            className="grid gap-8 border-y py-12 md:grid-cols-2"
             style={{ borderColor: "rgba(26, 26, 26, 0.15)" }}
           >
             {sharedData.stats.map((stat, index) => (
@@ -392,14 +392,14 @@ export default function PracticeAreasPage() {
                     "We handle cases on contingency—you pay nothing upfront and no attorney fees unless we recover compensation for you.",
                 },
                 {
-                  title: "20+ Years of Experience",
+                  title: "15+ Years of Experience",
                   description:
-                    "Our attorneys have decades of experience fighting for workers' rights and civil liberties in New York courts.",
+                    "Our attorneys have extensive experience fighting for workers' rights and civil liberties in New York courts.",
                 },
                 {
                   title: "Proven Track Record",
                   description:
-                    "We've recovered over $12 million for our clients and achieved a 98% success rate across hundreds of cases.",
+                    "We've recovered over $12 million for our clients across hundreds of cases.",
                 },
                 {
                   title: "Personalized Attention",

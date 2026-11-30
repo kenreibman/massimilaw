@@ -1259,10 +1259,9 @@ export const sharedData = {
   stats: [
     { value: "$12M+", label: "Recovered for New York Workers" },
     { value: "500+", label: "Cases Successfully Handled" },
-    { value: "98%", label: "Success Rate" },
   ],
   trustSignals: [
-    { icon: "Award", text: "20+ Years Experience" },
+    { icon: "Award", text: "15+ Years Experience" },
     { icon: "Scale", text: "No Fee Unless We Win" },
     { icon: "Clock", text: "Free Case Review" },
     { icon: "MapPin", text: "Serving All of New York" },

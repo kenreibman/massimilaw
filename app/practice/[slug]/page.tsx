@@ -208,7 +208,7 @@ export default function PracticePage() {
       <section className="relative z-10 px-5 py-12">
         <div className="mx-auto max-w-4xl">
           <div
-            className="grid gap-8 border-y py-12 md:grid-cols-3"
+            className="grid gap-8 border-y py-12 md:grid-cols-2"
             style={{ borderColor: "rgba(26, 26, 26, 0.15)" }}
           >
             {sharedData.stats.map((stat, index) => (

@@ -15,7 +15,7 @@ const differentiators = [
     icon: Scale,
     title: "15+ Years Fighting for Justice",
     description:
-      "Decades of experience in civil rights law means we know how to build winning cases.",
+      "Years of experience in civil rights law means we know how to build winning cases.",
   },
   {
     icon: Clock,
