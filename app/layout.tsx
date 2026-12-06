@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MainNavigation from "./components/MainNavigation";
 import Footer from "./components/Footer";
+import FirmSchema from "./components/FirmSchema";
+import { SITE_URL } from "./lib/site";
 import Contact from "./sections/Contact";
 
 const geistSans = Geist({
@@ -16,8 +18,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MassimiLaw - Civil Rights Attorney",
-  description: "MassimiLaw is a dedicated civil rights attorney committed to fighting for justice and equality. With extensive experience in handling cases related to discrimination, police misconduct, and constitutional rights, Jessica advocates for individuals whose rights have been violated. Her passion for social justice and unwavering dedication to her clients make her a trusted ally in the pursuit of fairness and accountability.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "NYC Employment & Civil Rights Lawyer | MassimiLaw",
+    template: "%s | MassimiLaw",
+  },
+  description:
+    "Jessica Massimi represents New Yorkers in employment discrimination, sexual harassment, pregnancy discrimination, wrongful termination, police misconduct and false arrest cases. Free case review. No fee unless we win.",
+  openGraph: { siteName: "MassimiLaw", locale: "en_US", type: "website" },
 };
 
 export default function RootLayout({
@@ -34,6 +42,7 @@ export default function RootLayout({
         {children}
         <Contact />
         <Footer />
+        <FirmSchema />
       </body>
     </html>
   );
