@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { CheckCircle, Phone } from "lucide-react";
 import { useMotionEnabled } from "../hooks/useMotionEnabled";
 import InquiryForm from "../components/InquiryForm";
+import { FORMS_LIVE } from "../lib/site";
 
 const benefits = [
   "Confidential, no-obligation consultation",
@@ -102,6 +103,8 @@ export default function CaseEvaluation() {
                 Available Monday–Friday, 9am–6pm EST
               </p>
 
+              {FORMS_LIVE && (
+              <>
               <div className="my-8 flex items-center gap-4 text-sm text-black/70">
                 <span className="h-px flex-1 bg-black/15" />
                 Or answer 5 quick questions
@@ -111,6 +114,8 @@ export default function CaseEvaluation() {
               <div className="text-left">
                 <InquiryForm placement="home_case_evaluation" />
               </div>
+              </>
+              )}
             </div>
           </motion.div>
         </div>

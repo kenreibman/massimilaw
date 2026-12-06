@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ReferForm from "./ReferForm";
+import { FORMS_LIVE } from "../lib/site";
 
 export const metadata: Metadata = {
   title: "Send Jessica a client",
@@ -28,7 +29,30 @@ export default function ReferPage() {
           </div>
 
           <div className="rounded-2xl border border-black/15 bg-white p-6 shadow-xl shadow-black/5 sm:p-8 md:col-span-3">
-            <ReferForm />
+            {FORMS_LIVE ? (
+              <ReferForm />
+            ) : (
+              <div>
+                <div className="font-serif text-2xl text-black">Call or email Jessica directly.</div>
+                <p className="mt-2 text-base text-black/75">
+                  Give her your client&apos;s name and number and she&apos;ll take it from there.
+                </p>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href="tel:+16462419800"
+                    className="inline-flex items-center justify-center rounded-lg bg-black px-6 py-4 text-base font-medium text-white hover:bg-black/85"
+                  >
+                    Call (646) 241-9800
+                  </a>
+                  <a
+                    href="mailto:info@massimilaw.com"
+                    className="inline-flex items-center justify-center rounded-lg border border-black/50 px-6 py-4 text-base font-medium text-black hover:border-black"
+                  >
+                    info@massimilaw.com
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

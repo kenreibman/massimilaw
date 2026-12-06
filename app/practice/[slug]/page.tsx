@@ -3,6 +3,7 @@
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import Link from "next/link";
 import InquiryForm from "../../components/InquiryForm";
+import { FORMS_LIVE } from "../../lib/site";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -99,7 +100,7 @@ export default function PracticePage() {
 
       {/* HERO SECTION */}
       <section className="relative z-10 px-5 pb-16 pt-32">
-        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.15fr_1fr]">
+        <div className={`mx-auto grid items-start gap-10 ${FORMS_LIVE ? "max-w-6xl lg:grid-cols-[1.15fr_1fr]" : "max-w-4xl"}`}>
          <div>
           {/* Breadcrumb */}
           <motion.nav
@@ -193,6 +194,7 @@ export default function PracticePage() {
           </motion.div>
          </div>
 
+          {FORMS_LIVE && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -204,6 +206,7 @@ export default function PracticePage() {
             </p>
             <InquiryForm placement="practice_hero" />
           </motion.div>
+          )}
         </div>
       </section>
 

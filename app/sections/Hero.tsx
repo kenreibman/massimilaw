@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, cubicBezier } from "framer-motion";
 import { Phone } from "lucide-react";
 import InquiryForm from "../components/InquiryForm";
+import { FORMS_LIVE } from "../lib/site";
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -93,6 +94,7 @@ export default function Hero() {
               </a>
             </motion.div>
 
+            {FORMS_LIVE && (
             <motion.div
               variants={item}
               className="mt-8 rounded-2xl border border-black/15 bg-white p-5 shadow-xl shadow-black/5 sm:p-6"
@@ -100,6 +102,7 @@ export default function Hero() {
               <p className="mb-4 text-sm text-black/75">Or start your free case review here.</p>
               <InquiryForm placement="home_hero" />
             </motion.div>
+            )}
           </motion.div>
         </div>
       </div>

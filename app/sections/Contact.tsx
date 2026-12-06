@@ -3,10 +3,12 @@
 import { Mail, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import InquiryForm from "../components/InquiryForm";
+import { FORMS_LIVE } from "../lib/site";
 
 export default function Contact() {
   // The home page already has the form in its case evaluation section.
-  const showForm = usePathname() !== "/";
+  const pathname = usePathname();
+  const showForm = FORMS_LIVE && pathname !== "/";
 
   return (
     <section className="bg-neutral-100 py-24" id="contact">
