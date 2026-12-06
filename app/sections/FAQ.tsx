@@ -17,7 +17,7 @@ const faqs: FAQItem[] = [
       "During your free consultation, we'll discuss the details of your situation, explain your legal rights, and assess whether you have a viable case. There's no obligation to proceed, and everything you share is confidential.",
   },
   {
-    question: "How much does it cost to hire MassimiLaw?",
+    question: "How much does it cost to hire Massimi Law PLLC?",
     answer:
       "We work on a contingency fee basis for most civil rights cases—meaning you pay nothing upfront and we only get paid if we win your case. Our fee is a percentage of your recovery, which we'll explain clearly before you sign anything.",
   },

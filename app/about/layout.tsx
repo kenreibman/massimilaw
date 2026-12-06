@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     firstName: "Jessica",
     lastName: "Massimi",
     locale: "en_US",
-    siteName: "MassimiLaw",
+    siteName: "Massimi Law PLLC",
     images: [
       {
         url: "/images/hero.webp",

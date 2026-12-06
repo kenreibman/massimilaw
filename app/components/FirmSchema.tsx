@@ -8,7 +8,7 @@ const schema = {
   "@context": "https://schema.org",
   "@type": "LegalService",
   "@id": `${SITE_URL}/#firm`,
-  name: "MassimiLaw",
+  name: "Massimi Law PLLC",
   legalName: "Massimi Law PLLC",
   url: SITE_URL,
   telephone: "+1-646-241-9800",

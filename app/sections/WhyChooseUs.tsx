@@ -86,7 +86,7 @@ export default function WhyChooseUs() {
           <div className="mb-3 flex items-center gap-2">
             <span className="h-px w-8 bg-white/30" />
             <span className="text-xs uppercase tracking-widest text-white/50">
-              Why MassimiLaw
+              Why Massimi Law PLLC
             </span>
           </div>
 

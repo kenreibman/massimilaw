@@ -60,7 +60,7 @@ export default function TermsOfServicePage() {
               Acceptance of Terms
             </h2>
             <p>
-              By accessing and using the MassimiLaw PLLC website at massimilaw.com
+              By accessing and using the Massimi Law PLLC website at massimilaw.com
               (&ldquo;the Site&rdquo;), you accept and agree to be bound by these Terms
               of Service. If you do not agree to these terms, please do not use the
               Site. We reserve the right to modify these terms at any time, and your
@@ -110,7 +110,7 @@ export default function TermsOfServicePage() {
             <p>
               Use of this Site, including sending us an email or completing a contact
               form, does not create an attorney-client relationship between you and
-              MassimiLaw PLLC. An attorney-client relationship is only established
+              Massimi Law PLLC. An attorney-client relationship is only established
               through a signed engagement agreement. Do not send us confidential
               information until such a relationship has been formally established.
             </p>
@@ -125,7 +125,7 @@ export default function TermsOfServicePage() {
             </h2>
             <p>
               All content on this Site, including text, graphics, logos, and images, is
-              the property of MassimiLaw PLLC or its content suppliers and is protected
+              the property of Massimi Law PLLC or its content suppliers and is protected
               by United States and international copyright laws. You may not reproduce,
               distribute, modify, or create derivative works from any content on this
               Site without our prior written consent.
@@ -140,7 +140,7 @@ export default function TermsOfServicePage() {
               Limitation of Liability
             </h2>
             <p>
-              To the fullest extent permitted by law, MassimiLaw PLLC shall not be
+              To the fullest extent permitted by law, Massimi Law PLLC shall not be
               liable for any direct, indirect, incidental, consequential, or punitive
               damages arising out of your access to or use of the Site. This includes,
               without limitation, damages for errors, omissions, interruptions, defects,
@@ -189,7 +189,7 @@ export default function TermsOfServicePage() {
               If you have any questions about these Terms of Service, please contact us at:
             </p>
             <div className="mt-4 border-l-2 pl-5 py-2" style={{ borderColor: "#9A8866" }}>
-              <p className="font-medium">MassimiLaw PLLC</p>
+              <p className="font-medium">Massimi Law PLLC</p>
               <p>
                 Email:{" "}
                 <a href="mailto:info@massimilaw.com" className="underline underline-offset-2 hover:no-underline" style={{ color: "#9A8866" }}>

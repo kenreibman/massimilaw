@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms of Service for MassimiLaw PLLC. Review the terms and conditions governing your use of our website and legal services.",
+    "Terms of Service for Massimi Law PLLC. Review the terms and conditions governing your use of our website and legal services.",
   alternates: {
     canonical: "/terms-of-service",
   },

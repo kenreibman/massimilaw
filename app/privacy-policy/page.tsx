@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
               Introduction
             </h2>
             <p>
-              MassimiLaw PLLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to
+              Massimi Law PLLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to
               protecting the privacy of visitors to our website and our clients. This
               Privacy Policy describes how we collect, use, disclose, and safeguard your
               personal information when you visit our website at massimilaw.com or engage
@@ -149,7 +149,7 @@ export default function PrivacyPolicyPage() {
               </li>
               <li>
                 <strong>Protection of rights:</strong> To protect the rights, property,
-                or safety of MassimiLaw PLLC, our clients, or others.
+                or safety of Massimi Law PLLC, our clients, or others.
               </li>
             </ul>
           </section>
@@ -210,7 +210,7 @@ export default function PrivacyPolicyPage() {
               If you have any questions about this Privacy Policy, please contact us at:
             </p>
             <div className="mt-4 border-l-2 pl-5 py-2" style={{ borderColor: "#9A8866" }}>
-              <p className="font-medium">MassimiLaw PLLC</p>
+              <p className="font-medium">Massimi Law PLLC</p>
               <p>
                 Email:{" "}
                 <a href="mailto:info@massimilaw.com" className="underline underline-offset-2 hover:no-underline" style={{ color: "#9A8866" }}>

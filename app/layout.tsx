@@ -21,12 +21,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "NYC Employment & Civil Rights Lawyer | MassimiLaw",
-    template: "%s | MassimiLaw",
+    default: "NYC Employment & Civil Rights Lawyer | Massimi Law PLLC",
+    template: "%s | Massimi Law PLLC",
   },
   description:
     "Jessica Massimi represents New Yorkers in employment discrimination, sexual harassment, pregnancy discrimination, wrongful termination, police misconduct and false arrest cases. Free case review. No fee unless we win.",
-  openGraph: { siteName: "MassimiLaw", locale: "en_US", type: "website" },
+  openGraph: { siteName: "Massimi Law PLLC", locale: "en_US", type: "website" },
 };
 
 export default function RootLayout({
