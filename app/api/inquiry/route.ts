@@ -1,32 +1,10 @@
 import { NextResponse } from "next/server";
+import { escapeHtml, sendEmail } from "../../lib/email";
 
 const PHONE = "(646) 241-9800";
 
 function field(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-async function sendEmail(apiKey: string, payload: Record<string, unknown>): Promise<boolean> {
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) console.error("Inquiry email failed", res.status, await res.text());
-    return res.ok;
-  } catch (error) {
-    console.error("Inquiry email failed", error);
-    return false;
-  }
 }
 
 function fail(message: string, status: number) {
