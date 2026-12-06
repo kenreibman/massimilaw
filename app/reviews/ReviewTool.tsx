@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { REVIEW_URL, reviewTextMessage } from "../lib/reviewMessages";
 
 type Client = { name: string; email: string; phone: string };
@@ -8,6 +8,31 @@ type Client = { name: string; email: string; phone: string };
 const EMAIL_RE = /[^\s,;<>"]+@[^\s,;<>"]+\.[^\s,;<>"]+/;
 const PHONE_RE = /\+?1?[\s.(-]*\d{3}[\s.)-]*\d{3}[\s.-]*\d{4}/;
 const BATCH_SIZE = 50; // the server accepts at most 50 per request
+// The list is kept on this device only, so a reload or closed tab doesn't lose it.
+// It shrinks to the people not yet contacted after each send.
+const DRAFT_KEY = "massimi-review-draft";
+const TEXTED_KEY = "massimi-review-texted";
+
+function load(key: string): string {
+  try {
+    return localStorage.getItem(key) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function save(key: string, value: string) {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch {
+    // Private mode or storage blocked: the page still works, it just won't remember.
+  }
+}
+
+function toLine(c: Client): string {
+  return [c.name, c.email || c.phone].filter(Boolean).join(", ");
+}
 
 function toPhone(text: string): string {
   const match = text.match(PHONE_RE);
@@ -114,8 +139,20 @@ export default function ReviewTool() {
   const [fileNote, setFileNote] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
-  const [notSent, setNotSent] = useState<string[]>([]);
   const [texted, setTexted] = useState<Set<string>>(new Set());
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setList(load(DRAFT_KEY));
+    setTexted(new Set(load(TEXTED_KEY).split("\n").filter(Boolean)));
+    setLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (loaded) save(DRAFT_KEY, list);
+  }, [list, loaded]);
+  useEffect(() => {
+    if (loaded) save(TEXTED_KEY, [...texted].join("\n"));
+  }, [texted, loaded]);
 
   const { clients, skipped } = useMemo(() => parse(list), [list]);
   const withEmail = clients.filter((c) => c.email);
@@ -132,7 +169,20 @@ export default function ReviewTool() {
   function resetResult() {
     setStatus("idle");
     setMessage("");
-    setNotSent([]);
+  }
+
+  function clearAll() {
+    if (!window.confirm("Clear the list on this device?")) return;
+    setList("");
+    setTexted(new Set());
+    resetResult();
+  }
+
+  /** Keep only the people who still need a request: failed emails plus phone-only rows. */
+  function keepRemaining(failed: string[]) {
+    const failedSet = new Set(failed);
+    const remaining = clients.filter((c) => (c.email ? failedSet.has(c.email) : true));
+    setList(remaining.map(toLine).join("\n"));
   }
 
   async function loadFile(file: File) {
@@ -150,7 +200,6 @@ export default function ReviewTool() {
   async function sendEmails() {
     setStatus("sending");
     setMessage("");
-    setNotSent([]);
     const failed: string[] = [];
     let sent = 0;
     try {
@@ -173,15 +222,15 @@ export default function ReviewTool() {
           else failed.push(r.email);
         }
       }
-      setNotSent(failed);
+      keepRemaining(failed);
       setMessage(
         failed.length
-          ? `Sent ${sent}. ${failed.length} didn't go through, listed below. The email service allows about 100 a day, so try those again tomorrow.`
-          : `Sent ${sent} review request${sent === 1 ? "" : "s"}.`,
+          ? `Sent ${sent}. ${failed.length} didn't go through and are still in the list above. The email service allows about 100 a day, so send those tomorrow.`
+          : `Sent ${sent} review request${sent === 1 ? "" : "s"}.${phoneOnly.length ? " The list now shows only the ones to text." : ""}`,
       );
       setStatus("done");
     } catch (err) {
-      setNotSent(failed);
+      keepRemaining(failed);
       setMessage(`${sent ? `Sent ${sent}. ` : ""}${err instanceof Error ? err.message : "Something went wrong."}`);
       setStatus("error");
     }
@@ -211,6 +260,12 @@ export default function ReviewTool() {
               ? `${withEmail.length} by email, ${phoneOnly.length} by text${skipped ? `, ${skipped} rows skipped (no email or phone)` : ""}`
               : "Copy rows from Excel or Google Sheets and paste here. Column order doesn't matter."}
           </span>
+          <span className="flex gap-4">
+          {list.trim() && (
+            <button type="button" onClick={clearAll} className="underline underline-offset-2 hover:text-black">
+              Clear
+            </button>
+          )}
           <label className="cursor-pointer underline underline-offset-2 hover:text-black">
             Or upload a CSV file
             <input
@@ -224,6 +279,7 @@ export default function ReviewTool() {
               }}
             />
           </label>
+          </span>
         </div>
         {fileNote && <p className="mt-2 text-xs text-black/70">{fileNote}</p>}
       </div>
@@ -270,17 +326,6 @@ export default function ReviewTool() {
             <p className={`mt-3 text-sm ${status === "error" ? "text-red-700" : "text-black/70"}`} role="status">
               {message}
             </p>
-          )}
-          {notSent.length > 0 && (
-            <div className="mt-3">
-              <div className="text-xs text-black/60">Not sent yet (copy these and paste them in again later):</div>
-              <textarea
-                readOnly
-                rows={Math.min(6, notSent.length)}
-                value={notSent.join("\n")}
-                className={`${inputClass} mt-1 font-mono text-xs`}
-              />
-            </div>
           )}
         </div>
       )}

@@ -15,7 +15,7 @@ export default function ReviewsPage() {
           Paste your past-client list straight from Excel or Google Sheets, or upload a CSV. Each
           row needs an email or phone number; names are used for the greeting. Emails are sent for
           you. For phone numbers, tap each button to open Messages with the text ready, then hit
-          send. Nothing you enter here is saved.
+          send. The list stays on this device until everyone has been contacted, and is only used to send these requests.
         </p>
         <ReviewTool />
       </div>
