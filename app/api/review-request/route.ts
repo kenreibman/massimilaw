@@ -1,16 +1,10 @@
-import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { passwordMatches } from "../../lib/auth";
 import { escapeHtml, sendEmail } from "../../lib/email";
 import { REVIEW_EMAIL_SUBJECT, REVIEW_URL, reviewEmailText } from "../../lib/reviewMessages";
 
 const MAX_PER_REQUEST = 50;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function passwordMatches(given: string, expected: string): boolean {
-  const a = Buffer.from(given);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 
 function fail(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
