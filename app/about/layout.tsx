@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Jessica Massimi | Civil Rights & Employment Discrimination Attorney | NYC",
+  title: { absolute: "About Jessica Massimi | NYC Civil Rights & Employment Attorney" },
   description:
     "Jessica Massimi is an experienced NYC civil rights and employment discrimination attorney with 15+ years fighting for working people. CUNY Law graduate. Free consultation available.",
   keywords: [
