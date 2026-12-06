@@ -106,7 +106,7 @@ function PracticeAreaDropdown({
       <button
         onClick={onToggle}
         className={`flex items-center gap-1 px-4 py-5 text-[15px] transition-colors duration-200 ${
-          isOpen ? "text-black" : "text-black/70 hover:text-black"
+          isOpen ? "text-black" : "text-black/80 hover:text-black"
         }`}
       >
         {category.label}
@@ -117,7 +117,7 @@ function PracticeAreaDropdown({
 
       {/* Dropdown panel */}
       <div
-        className={`absolute left-0 top-full z-50 min-w-[280px] bg-white shadow-lg border border-black/10 transition-all duration-200 ${
+        className={`absolute left-0 top-full z-50 min-w-[280px] bg-white shadow-lg border border-black/15 transition-all duration-200 ${
           isOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2"
         }`}
       >
@@ -128,14 +128,14 @@ function PracticeAreaDropdown({
                 <Link
                   href={item.href}
                   onClick={onClose}
-                  className="block text-[15px] text-black/70 transition-colors duration-150 hover:text-black"
+                  className="block text-[15px] text-black/80 transition-colors duration-150 hover:text-black"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-6 pt-4 border-t border-black/10">
+          <div className="mt-6 pt-4 border-t border-black/15">
             <a
               href="tel:+16462419800"
               onClick={onClose}
@@ -204,7 +204,7 @@ export default function MainNavigation() {
             {/* Phone */}
             <a
               href="tel:+16462419800"
-              className="flex items-center gap-2 text-black/70 transition-colors hover:text-black"
+              className="flex items-center gap-2 text-black/80 transition-colors hover:text-black"
             >
               <IconPhone className="h-4 w-4" />
               <span className="text-sm">(646) 241-9800</span>
@@ -241,7 +241,7 @@ export default function MainNavigation() {
       </div>
 
       {/* Main Nav Bar - White */}
-      <nav className="hidden border-b border-black/10 bg-white md:block">
+      <nav className="hidden border-b border-black/15 bg-white md:block">
         <div className="mx-auto flex max-w-7xl items-center px-6">
           {/* Practice Area Dropdowns */}
           <PracticeAreaDropdown
@@ -262,7 +262,7 @@ export default function MainNavigation() {
             <Link
               key={item.href}
               href={item.href}
-              className="px-4 py-5 text-[15px] text-black/70 transition-colors duration-200 hover:text-black"
+              className="px-4 py-5 text-[15px] text-black/80 transition-colors duration-200 hover:text-black"
             >
               {item.label}
             </Link>
@@ -303,9 +303,9 @@ export default function MainNavigation() {
           </a>
 
           {/* Practice Areas Accordion */}
-          <div className="border-t border-black/10">
+          <div className="border-t border-black/15">
             {/* Employment Law */}
-            <div className="border-b border-black/10">
+            <div className="border-b border-black/15">
               <button
                 onClick={() => toggleMobileAccordion("employmentLaw")}
                 className="flex w-full items-center justify-between py-4 text-left text-lg font-medium text-black"
@@ -328,7 +328,7 @@ export default function MainNavigation() {
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block text-black/70"
+                        className="block text-black/80"
                       >
                         {item.label}
                       </Link>
@@ -339,7 +339,7 @@ export default function MainNavigation() {
             </div>
 
             {/* Civil Rights */}
-            <div className="border-b border-black/10">
+            <div className="border-b border-black/15">
               <button
                 onClick={() => toggleMobileAccordion("civilRights")}
                 className="flex w-full items-center justify-between py-4 text-left text-lg font-medium text-black"
@@ -362,7 +362,7 @@ export default function MainNavigation() {
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block text-black/70"
+                        className="block text-black/80"
                       >
                         {item.label}
                       </Link>
@@ -378,7 +378,7 @@ export default function MainNavigation() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block border-b border-black/10 py-4 text-lg font-medium text-black"
+                className="block border-b border-black/15 py-4 text-lg font-medium text-black"
               >
                 {item.label}
               </Link>

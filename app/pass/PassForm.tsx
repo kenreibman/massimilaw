@@ -8,7 +8,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const PASSWORD_KEY = "massimi-private-password";
 const inputClass =
-  "w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-base text-black placeholder:text-black/35 focus:border-black/50 focus:outline-none";
+  "w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-base text-black placeholder:text-black/50 focus:border-black/50 focus:outline-none";
 
 function loadPassword(): string {
   try {
@@ -81,12 +81,12 @@ export default function PassForm() {
 
   if (status === "sent") {
     return (
-      <div className="mt-8 rounded-xl border border-black/10 bg-white p-6" role="status">
-        <div className="text-sm text-black/50">Sent to</div>
+      <div className="mt-8 rounded-xl border border-black/15 bg-white p-6" role="status">
+        <div className="text-sm text-black/60">Sent to</div>
         <div className="mt-1 font-serif text-2xl text-black">{partner?.name || "a partner lawyer"}</div>
-        {partner?.firm && <div className="text-sm text-black/60">{partner.firm}</div>}
+        {partner?.firm && <div className="text-sm text-black/70">{partner.firm}</div>}
         {partner?.phone && (
-          <p className="mt-4 text-sm text-black/70">
+          <p className="mt-4 text-sm text-black/80">
             Tell the caller to expect a call, or give them this number:{" "}
             <span className="font-medium text-black">{partner.phone}</span>
           </p>
@@ -139,14 +139,14 @@ export default function PassForm() {
         <input id="ps-note" name="note" placeholder="One line about it (optional)" className={inputClass} />
       </div>
 
-      <label className="flex items-start gap-3 text-sm text-black/70">
+      <label className="flex items-start gap-3 text-sm text-black/80">
         <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 accent-black" />
         <span>The caller said it&apos;s OK to share their number.</span>
       </label>
 
       {!remembered && (
         <div>
-          <label className="mb-1 block text-xs text-black/60" htmlFor="ps-password">
+          <label className="mb-1 block text-xs text-black/70" htmlFor="ps-password">
             Password (remembered on this phone after the first send)
           </label>
           <input

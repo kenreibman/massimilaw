@@ -81,7 +81,7 @@ export default function Process() {
         >
           <div className="mb-3 flex items-center justify-center gap-2">
             <span className="h-px w-8 bg-black/20" />
-            <span className="text-xs uppercase tracking-widest text-black/50">
+            <span className="text-xs uppercase tracking-widest text-black/60">
               How It Works
             </span>
             <span className="h-px w-8 bg-black/20" />
@@ -93,7 +93,7 @@ export default function Process() {
             step by step.
           </h2>
 
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-black/60">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-black/70">
             We guide you through every stage of the legal process with clarity
             and care. Here's what to expect when you work with us.
           </p>
@@ -135,7 +135,7 @@ export default function Process() {
 
                     {/* Content */}
                     <div className="md:text-center">
-                      <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-black/5 text-black/70">
+                      <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-black/5 text-black/80">
                         <Icon className="h-5 w-5" strokeWidth={1.5} />
                       </div>
 
@@ -143,7 +143,7 @@ export default function Process() {
                         {step.title}
                       </h3>
 
-                      <p className="text-sm leading-relaxed text-black/60">
+                      <p className="text-sm leading-relaxed text-black/70">
                         {step.description}
                       </p>
                     </div>

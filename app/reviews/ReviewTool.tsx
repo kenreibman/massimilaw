@@ -131,7 +131,7 @@ function formatPhone(phone: string): string {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-black placeholder:text-black/35 focus:border-black/50 focus:outline-none";
+  "w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-black placeholder:text-black/50 focus:border-black/50 focus:outline-none";
 
 export default function ReviewTool() {
   const [password, setPassword] = useState("");
@@ -160,7 +160,7 @@ export default function ReviewTool() {
 
   if (!REVIEW_URL) {
     return (
-      <p className="mt-8 rounded-lg border border-black/10 bg-white p-5 text-sm text-black/60">
+      <p className="mt-8 rounded-lg border border-black/15 bg-white p-5 text-sm text-black/70">
         This page turns on once the Google review link is added.
       </p>
     );
@@ -239,7 +239,7 @@ export default function ReviewTool() {
   return (
     <div className="mt-8 space-y-5">
       <div>
-        <label className="mb-1 block text-xs text-black/60" htmlFor="rv-list">
+        <label className="mb-1 block text-xs text-black/70" htmlFor="rv-list">
           Paste your client list
         </label>
         <textarea
@@ -254,7 +254,7 @@ export default function ReviewTool() {
           placeholder={"Maria Lopez, maria@example.com\nJames Carter, 646-555-1234"}
           className={`${inputClass} resize-y font-mono`}
         />
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-black/50">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-black/60">
           <span>
             {list.trim()
               ? `${withEmail.length} by email, ${phoneOnly.length} by text${skipped ? `, ${skipped} rows skipped (no email or phone)` : ""}`
@@ -281,19 +281,19 @@ export default function ReviewTool() {
           </label>
           </span>
         </div>
-        {fileNote && <p className="mt-2 text-xs text-black/70">{fileNote}</p>}
+        {fileNote && <p className="mt-2 text-xs text-black/80">{fileNote}</p>}
       </div>
 
       {clients.length > 0 && (
-        <details className="rounded-xl border border-black/10 bg-white p-5 text-sm">
+        <details className="rounded-xl border border-black/15 bg-white p-5 text-sm">
           <summary className="cursor-pointer font-medium text-black">
             Check the list ({clients.length} {clients.length === 1 ? "person" : "people"})
           </summary>
-          <ul className="mt-3 max-h-64 space-y-1 overflow-y-auto text-black/70">
+          <ul className="mt-3 max-h-64 space-y-1 overflow-y-auto text-black/80">
             {clients.map((c) => (
               <li key={c.email || c.phone} className="flex justify-between gap-4">
-                <span>{c.name || <em className="text-black/40">no name: email will say &ldquo;Hi,&rdquo;</em>}</span>
-                <span className="truncate text-black/50">{c.email || formatPhone(c.phone)}</span>
+                <span>{c.name || <em className="text-black/55">no name: email will say &ldquo;Hi,&rdquo;</em>}</span>
+                <span className="truncate text-black/60">{c.email || formatPhone(c.phone)}</span>
               </li>
             ))}
           </ul>
@@ -301,9 +301,9 @@ export default function ReviewTool() {
       )}
 
       {withEmail.length > 0 && (
-        <div className="rounded-xl border border-black/10 bg-white p-5">
+        <div className="rounded-xl border border-black/15 bg-white p-5">
           <div className="text-sm font-medium text-black">Email {withEmail.length} client{withEmail.length === 1 ? "" : "s"}</div>
-          <label className="mt-3 block text-xs text-black/60" htmlFor="rv-password">
+          <label className="mt-3 block text-xs text-black/70" htmlFor="rv-password">
             Password
           </label>
           <input
@@ -323,7 +323,7 @@ export default function ReviewTool() {
             {status === "sending" ? "Sending..." : "Send review emails"}
           </button>
           {message && (
-            <p className={`mt-3 text-sm ${status === "error" ? "text-red-700" : "text-black/70"}`} role="status">
+            <p className={`mt-3 text-sm ${status === "error" ? "text-red-700" : "text-black/80"}`} role="status">
               {message}
             </p>
           )}
@@ -331,9 +331,9 @@ export default function ReviewTool() {
       )}
 
       {phoneOnly.length > 0 && (
-        <div className="rounded-xl border border-black/10 bg-white p-5">
+        <div className="rounded-xl border border-black/15 bg-white p-5">
           <div className="text-sm font-medium text-black">Text from your phone</div>
-          <p className="mt-1 text-xs text-black/50">Tap one, hit send in Messages, then come back for the next.</p>
+          <p className="mt-1 text-xs text-black/60">Tap one, hit send in Messages, then come back for the next.</p>
           <ul className="mt-4 space-y-2">
             {phoneOnly.map((c) => (
               <li key={c.phone}>
@@ -342,7 +342,7 @@ export default function ReviewTool() {
                   onClick={() => setTexted((prev) => new Set(prev).add(c.phone))}
                   className={`flex items-center justify-between rounded-lg border px-4 py-3 text-sm transition-colors ${
                     texted.has(c.phone)
-                      ? "border-black/10 bg-neutral-50 text-black/40"
+                      ? "border-black/15 bg-neutral-50 text-black/55"
                       : "border-black/20 text-black hover:bg-black hover:text-white"
                   }`}
                 >

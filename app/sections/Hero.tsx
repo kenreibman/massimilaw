@@ -75,7 +75,7 @@ export default function Hero() {
 
             <motion.p
               variants={item}
-              className="mt-6 max-w-md text-base leading-relaxed text-black/70"
+              className="mt-6 max-w-md text-base leading-relaxed text-black/80"
             >
               At Massimi Law PLLC, we understand that legal matters can be complex. Our team is here to guide you
               through every step of the process.

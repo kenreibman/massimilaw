@@ -226,7 +226,7 @@ export default function PracticeAreasPage() {
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-sm" style={{ opacity: 0.6 }}>
+                <p className="mt-2 text-sm" style={{ opacity: 0.8 }}>
                   {stat.label}
                 </p>
               </motion.div>
@@ -296,7 +296,7 @@ export default function PracticeAreasPage() {
                         </h3>
                         <p
                           className="mt-2 line-clamp-2 text-sm leading-relaxed"
-                          style={{ opacity: 0.6 }}
+                          style={{ opacity: 0.8 }}
                         >
                           {area.caseTypes[0]?.description}
                         </p>
@@ -486,7 +486,7 @@ export default function PracticeAreasPage() {
                   <div className="flex items-center gap-4">
                     <span
                       className="text-sm tabular-nums"
-                      style={{ color: "#9A8866", opacity: 0.6 }}
+                      style={{ color: "#9A8866", opacity: 0.8 }}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -607,7 +607,7 @@ export default function PracticeAreasPage() {
 
             <div
               className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm"
-              style={{ opacity: 0.6 }}
+              style={{ opacity: 0.8 }}
             >
               <span className="flex items-center gap-2">
                 <CheckCircle className="h-4 w-4" style={{ color: "#9A8866" }} />
@@ -619,7 +619,7 @@ export default function PracticeAreasPage() {
               </span>
               <span className="flex items-center gap-2">
                 <CheckCircle className="h-4 w-4" style={{ color: "#9A8866" }} />
-                Available 24/7
+                Reply within 1 business day
               </span>
             </div>
           </motion.div>

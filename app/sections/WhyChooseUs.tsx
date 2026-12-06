@@ -85,7 +85,7 @@ export default function WhyChooseUs() {
         >
           <div className="mb-3 flex items-center gap-2">
             <span className="h-px w-8 bg-white/30" />
-            <span className="text-xs uppercase tracking-widest text-white/50">
+            <span className="text-xs uppercase tracking-widest text-white/70">
               Why Massimi Law PLLC
             </span>
           </div>
@@ -94,7 +94,7 @@ export default function WhyChooseUs() {
             Your fight is our fight.
           </h2>
 
-          <p className="mt-4 text-base leading-relaxed text-white/60">
+          <p className="mt-4 text-base leading-relaxed text-white/75">
             We take on powerful institutions so you don't have to face them
             alone. Here's what sets us apart.
           </p>
@@ -129,7 +129,7 @@ export default function WhyChooseUs() {
                   {item.title}
                 </h3>
 
-                <p className="text-sm leading-relaxed text-white/60">
+                <p className="text-sm leading-relaxed text-white/75">
                   {item.description}
                 </p>
               </motion.div>
@@ -147,7 +147,7 @@ export default function WhyChooseUs() {
         >
           <a
             href="#case-evaluation"
-            className="inline-flex items-center gap-2 text-sm text-white/50 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
           >
             <span>See if you have a case</span>
             <svg

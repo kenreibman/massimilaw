@@ -62,17 +62,17 @@ function FAQAccordionItem({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.05, duration: 0.4 }}
-      className="border-b border-black/10"
+      className="border-b border-black/15"
     >
       <button
         onClick={onToggle}
         className="group flex w-full items-start justify-between gap-4 py-6 text-left transition-colors"
         aria-expanded={isOpen}
       >
-        <span className="text-base font-medium text-black group-hover:text-black/70 md:text-lg">
+        <span className="text-base font-medium text-black group-hover:text-black/80 md:text-lg">
           {item.question}
         </span>
-        <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-black/20 text-black/60 transition-all group-hover:border-black group-hover:text-black">
+        <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-black/20 text-black/70 transition-all group-hover:border-black group-hover:text-black">
           {isOpen ? (
             <Minus className="h-3.5 w-3.5" />
           ) : (
@@ -90,7 +90,7 @@ function FAQAccordionItem({
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <p className="pb-6 pr-12 text-sm leading-relaxed text-black/60">
+            <p className="pb-6 pr-12 text-sm leading-relaxed text-black/70">
               {item.answer}
             </p>
           </motion.div>
@@ -132,7 +132,7 @@ export default function FAQ() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <div className="mb-3 flex items-center justify-center text-xs text-black/50">
+          <div className="mb-3 flex items-center justify-center text-xs text-black/60">
             <span className="uppercase tracking-widest">
               Frequently Asked Questions
             </span>
@@ -144,14 +144,14 @@ export default function FAQ() {
             clear answers.
           </h2>
 
-          <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-black/60">
+          <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-black/70">
             We believe in transparency. Here are answers to questions we hear
             most often from potential clients.
           </p>
         </motion.div>
 
         {/* FAQ List */}
-        <div className="rounded-xl border border-black/10 bg-white p-6 shadow-sm md:p-8">
+        <div className="rounded-xl border border-black/15 bg-white p-6 shadow-sm md:p-8">
           {faqs.map((item, index) => (
             <FAQAccordionItem
               key={index}
@@ -171,7 +171,7 @@ export default function FAQ() {
           transition={{ delay: 0.4, duration: 0.5 }}
           className="mt-10 text-center"
         >
-          <p className="text-sm text-black/50">
+          <p className="text-sm text-black/60">
             Have a different question?{" "}
             <a
               href="#contact"

@@ -33,7 +33,7 @@ export default function Services() {
       <div className="mx-auto max-w-6xl px-5">
         {/* Header */}
         <div className="max-w-3xl">
-          <p className="text-xs tracking-[0.25em] text-black/60">
+          <p className="text-xs tracking-[0.25em] text-black/70">
             PRACTICE AREAS
           </p>
 
@@ -41,7 +41,7 @@ export default function Services() {
             Fighting for justice across civil rights and employment law.
           </h2>
 
-          <p className="mt-6 text-base leading-relaxed text-black/60">
+          <p className="mt-6 text-base leading-relaxed text-black/70">
             We represent individuals who have been wronged by employers, law enforcement, and government agencies.
           </p>
         </div>
@@ -55,14 +55,14 @@ export default function Services() {
               className="group relative flex items-center justify-between gap-4 rounded-lg border border-black/30 bg-white px-5 py-4 text-black transition-all duration-200 hover:border-black hover:bg-black hover:text-white"
             >
               <span className="text-sm font-medium">{area.title}</span>
-              <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-black/40 transition-all duration-200 group-hover:text-white group-hover:opacity-100" />
+              <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-black/55 transition-all duration-200 group-hover:text-white group-hover:opacity-100" />
             </Link>
           ))}
         </div>
 
         {/* Bottom CTA */}
         <div className="mt-12 text-center">
-          <p className="text-sm text-black/50">
+          <p className="text-sm text-black/60">
             Don't see your situation listed?{" "}
             <a href="#contact" className="text-black underline underline-offset-2 hover:no-underline">
               Contact us

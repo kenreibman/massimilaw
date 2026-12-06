@@ -34,7 +34,7 @@ export default function About({
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-10 lg:gap-12">
           {/* Left */}
           <div className="lg:col-span-5">
-            <p className="text-xs text-black/60">
+            <p className="text-xs text-black/70">
               {eyebrow}
             </p>
 
@@ -42,7 +42,7 @@ export default function About({
               {heading}
             </h2>
 
-            <p className="mt-6 whitespace-pre-line text-sm leading-relaxed text-black/60">
+            <p className="mt-6 whitespace-pre-line text-sm leading-relaxed text-black/70">
               {body}
             </p>
           </div>

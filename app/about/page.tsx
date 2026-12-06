@@ -267,7 +267,7 @@ export default function AboutPage() {
                     <p className="text-base mt-1" style={{ opacity: 0.7 }}>
                       {edu.school}
                     </p>
-                    <p className="text-sm mt-1" style={{ opacity: 0.5 }}>
+                    <p className="text-sm mt-1" style={{ opacity: 0.8 }}>
                       {edu.year}
                     </p>
                   </motion.div>
