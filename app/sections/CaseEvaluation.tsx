@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { CheckCircle, Phone } from "lucide-react";
 import { useMotionEnabled } from "../hooks/useMotionEnabled";
+import InquiryForm from "../components/InquiryForm";
+import { FORMS_LIVE } from "../lib/site";
 
 const benefits = [
   "Confidential, no-obligation consultation",
@@ -16,21 +18,9 @@ export default function CaseEvaluation() {
 
   return (
     <section
-      className="relative overflow-hidden bg-neutral-50 py-24"
+      className="relative overflow-hidden bg-neutral-950 py-24 text-white"
       id="case-evaluation"
     >
-      {/* Background texture */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, black 1px, transparent 0)`,
-          backgroundSize: "24px 24px",
-        }}
-      />
-
-      {/* Accent shape */}
-      <div className="pointer-events-none absolute -bottom-32 -right-32 rounded-full bg-black/[0.02]" />
-      <div className="pointer-events-none absolute -top-20 -left-20 h-40 w-40 rounded-full bg-black/[0.02]" />
 
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
@@ -41,19 +31,15 @@ export default function CaseEvaluation() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium uppercase tracking-wider text-black/70">
-              <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
-              Free Case Evaluation
-            </div>
 
-            <h2 className="font-serif text-4xl leading-tight tracking-tight text-black md:text-5xl">
+            <h2 className="font-serif text-4xl leading-tight tracking-tight text-white md:text-5xl">
               Find out if you
               <br />
               have a case.
             </h2>
 
-            <p className="mt-5 max-w-md text-base leading-relaxed text-black/60">
-              Call us for a free, confidential consultation. We'll review your
+            <p className="mt-5 max-w-md text-base leading-relaxed text-white/80">
+              Call or send us a message for a free, confidential consultation. We'll review your
               situation and explain your options—no pressure, no obligation.
             </p>
 
@@ -66,20 +52,20 @@ export default function CaseEvaluation() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3 + index * 0.1, duration: 0.4 }}
-                  className="flex items-center gap-3 text-sm text-black/70"
+                  className="flex items-center gap-3 text-base text-white/85"
                 >
-                  <CheckCircle className="h-5 w-5 flex-shrink-0 text-black/40" />
+                  <CheckCircle className="h-5 w-5 flex-shrink-0 text-white/60" />
                   <span>{benefit}</span>
                 </motion.li>
               ))}
             </ul>
 
             {/* Trust signal */}
-            <div className="mt-10 rounded-lg border border-black/10 bg-white p-5">
-              <div className="text-sm font-medium text-black/80">
+            <div className="mt-10 rounded-lg border border-white/15 bg-white/5 p-5">
+              <div className="text-sm font-medium text-white">
                 What happens when you call?
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-black/50">
+              <p className="mt-2 text-sm leading-relaxed text-white/75">
                 You'll speak directly with our team about your situation. We'll
                 ask a few questions to understand your case and explain your
                 legal options clearly.
@@ -96,30 +82,40 @@ export default function CaseEvaluation() {
             className="relative"
           >
             {/* Call CTA container */}
-            <div className="flex flex-col items-center justify-center rounded-xl border border-black/10 bg-white shadow-xl shadow-black/5 p-12 text-center min-h-[400px]">
-              <div className="mb-6 grid h-20 w-20 place-items-center rounded-full bg-black/5">
-                <Phone className="h-10 w-10 text-black/60" />
-              </div>
-
-              <h3 className="font-serif text-3xl text-black mb-4">
+            <div className="rounded-xl bg-white p-6 text-center text-black shadow-2xl shadow-black/40 sm:p-10">
+              <h3 className="font-serif text-3xl text-black">
                 Call us today
               </h3>
 
-              <p className="text-base text-black/60 mb-8 max-w-sm">
+              <p className="mx-auto mt-3 max-w-sm text-base text-black/70">
                 Speak directly with our team for a free case evaluation. We're ready to help.
               </p>
 
               <a
                 href="tel:+16462419800"
-                className="inline-flex items-center gap-3 bg-black px-10 py-5 text-lg font-medium text-white rounded-lg hover:bg-black/80 transition-colors"
+                className="mt-6 flex w-full items-center justify-center gap-3 rounded-lg bg-black px-6 py-5 text-lg font-medium text-white transition-colors hover:bg-black/80"
               >
                 <Phone className="h-6 w-6" />
                 (646) 241-9800
               </a>
 
-              <p className="mt-6 text-xs text-black/40">
+              <p className="mt-3 text-xs text-black/55">
                 Available Monday–Friday, 9am–6pm EST
               </p>
+
+              {FORMS_LIVE && (
+              <>
+              <div className="my-8 flex items-center gap-4 text-sm text-black/70">
+                <span className="h-px flex-1 bg-black/15" />
+                Or answer 5 quick questions
+                <span className="h-px flex-1 bg-black/15" />
+              </div>
+
+              <div className="text-left">
+                <InquiryForm placement="home_case_evaluation" />
+              </div>
+              </>
+              )}
             </div>
           </motion.div>
         </div>

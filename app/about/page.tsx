@@ -126,18 +126,9 @@ export default function AboutPage() {
                   Home
                 </Link>
                 <span className="mx-2">/</span>
-                <span style={{ color: "#9A8866" }}>About</span>
+                <span style={{ color: "#7A6A4C" }}>About</span>
               </nav>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-xs tracking-[0.3em] uppercase"
-                style={{ color: "#9A8866" }}
-              >
-                Meet the Attorney
-              </motion.p>
 
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -154,7 +145,7 @@ export default function AboutPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
                 className="mt-3 text-lg md:text-xl"
-                style={{ color: "#9A8866" }}
+                style={{ color: "#7A6A4C" }}
               >
                 {attorney.title}
               </motion.p>
@@ -223,9 +214,6 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-            <p className="text-xs tracking-[0.3em]" style={{ color: "#9A8866" }}>
-              CREDENTIALS
-            </p>
             <h2
               className="mt-4 text-3xl tracking-tight md:text-4xl"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -267,7 +255,7 @@ export default function AboutPage() {
                     <p className="text-base mt-1" style={{ opacity: 0.7 }}>
                       {edu.school}
                     </p>
-                    <p className="text-sm mt-1" style={{ opacity: 0.5 }}>
+                    <p className="text-sm mt-1" style={{ opacity: 0.8 }}>
                       {edu.year}
                     </p>
                   </motion.div>
@@ -342,7 +330,6 @@ export default function AboutPage() {
                 style={{ backgroundColor: "#1A1A1A", color: "#FAFAF8" }}
               >
                 Free Case Evaluation
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </div>
           </motion.div>

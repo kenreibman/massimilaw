@@ -24,7 +24,7 @@ export default function Team() {
       <div className="mx-auto max-w-6xl px-5">
         {/* Top-left intro */}
         <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-black/60">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-black/70">
             Our Team
           </p>
 
@@ -32,7 +32,7 @@ export default function Team() {
             Clause leaders
           </h2>
 
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-black/65">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-black/75">
             Meet the attorneys who combine practical strategy with deep subject
             matter expertise—focused on outcomes that protect what matters.
           </p>
@@ -43,15 +43,15 @@ export default function Team() {
           {team.map((m) => (
             <article key={m.name} className="group relative">
               {/* Info panel sitting on top of the image */}
-              <div className="pointer-events-none absolute left-6 right-6 bottom-2 z-10 rounded-md border border-black/10 bg-white/95 p-6 shadow-[0_10px_30px_rgba(0,0,0,0.06)] backdrop-blur">
+              <div className="pointer-events-none absolute left-6 right-6 bottom-2 z-10 rounded-md border border-black/15 bg-white/95 p-6 shadow-[0_10px_30px_rgba(0,0,0,0.06)] backdrop-blur">
                 <h3 className="font-serif text-2xl leading-tight text-black">
                   {m.name}
                 </h3>
-                <p className="mt-2 text-sm text-black/65">{m.title}</p>
+                <p className="mt-2 text-sm text-black/75">{m.title}</p>
               </div>
 
               {/* Image */}
-              <div className="relative overflow-hidden rounded-md border border-black/10">
+              <div className="relative overflow-hidden rounded-md border border-black/15">
                 <div className="relative aspect-4/5 w-full">
                   <Image
                     src={m.imageSrc}
