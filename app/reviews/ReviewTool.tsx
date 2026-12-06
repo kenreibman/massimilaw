@@ -5,28 +5,94 @@ import { REVIEW_URL, reviewTextMessage } from "../lib/reviewMessages";
 
 type Client = { name: string; email: string; phone: string };
 
-const EMAIL_RE = /[^\s,;<>]+@[^\s,;<>]+\.[^\s,;<>]+/;
+const EMAIL_RE = /[^\s,;<>"]+@[^\s,;<>"]+\.[^\s,;<>"]+/;
+const PHONE_RE = /\+?1?[\s.(-]*\d{3}[\s.)-]*\d{3}[\s.-]*\d{4}/;
+const BATCH_SIZE = 50; // the server accepts at most 50 per request
 
-/** Reads lines like "Maria Lopez, maria@example.com" or "Maria Lopez 646-555-1234". */
-function parse(text: string): Client[] {
-  return text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const email = line.match(EMAIL_RE)?.[0] ?? "";
-      let rest = email ? line.replace(email, " ") : line;
-      const phoneMatch = rest.match(/\+?1?[\s.(-]*\d{3}[\s.)-]*\d{3}[\s.-]*\d{4}/);
-      let phone = "";
-      if (phoneMatch) {
-        const digits = phoneMatch[0].replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
-        if (digits.length === 10) phone = `+1${digits}`;
-        rest = rest.replace(phoneMatch[0], " ");
+function toPhone(text: string): string {
+  const match = text.match(PHONE_RE);
+  if (!match) return "";
+  const digits = match[0].replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  return digits.length === 10 ? `+1${digits}` : "";
+}
+
+/** Splits one CSV line, keeping commas that sit inside quotes. */
+function splitCsvLine(line: string): string[] {
+  const cells: string[] = [];
+  let cell = "";
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (quoted && line[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else quoted = !quoted;
+    } else if ((ch === "," || ch === ";") && !quoted) {
+      cells.push(cell);
+      cell = "";
+    } else cell += ch;
+  }
+  cells.push(cell);
+  return cells;
+}
+
+/** "Lopez, Maria" -> "Maria Lopez". */
+function tidyName(name: string): string {
+  const clean = name.replace(/\s+/g, " ").trim();
+  const parts = clean.split(/\s*,\s*/);
+  return parts.length === 2 && parts[0] && parts[1] ? `${parts[1]} ${parts[0]}` : clean.replace(/,/g, " ");
+}
+
+/**
+ * Reads rows pasted from Excel/Google Sheets (tab-separated), CSV, or typed
+ * lines like "Maria Lopez, maria@example.com". Column order doesn't matter:
+ * each cell is recognised as an email, a phone number, or part of the name.
+ * Header rows and rows with no email or phone are skipped.
+ */
+function parse(text: string): { clients: Client[]; skipped: number } {
+  const seen = new Set<string>();
+  const clients: Client[] = [];
+  let skipped = 0;
+
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const cells = (line.includes("\t") ? line.split("\t") : splitCsvLine(line)).map((c) => c.trim());
+
+    let email = "";
+    let phone = "";
+    const nameParts: string[] = [];
+    for (const cell of cells) {
+      if (!cell) continue;
+      const foundEmail = cell.match(EMAIL_RE)?.[0];
+      if (foundEmail && !email) {
+        email = foundEmail.toLowerCase();
+        continue;
       }
-      const name = rest.replace(/[,;\t<>]+/g, " ").replace(/\s+/g, " ").trim();
-      return { name, email, phone };
-    })
-    .filter((c) => c.email || c.phone);
+      const foundPhone = toPhone(cell);
+      if (foundPhone && !phone && cell.replace(/[\d\s().+-]/g, "").length <= 3) {
+        phone = foundPhone;
+        continue;
+      }
+      // Name cells: letters only. Take the first one, plus the next if it's a single word (first + last columns).
+      if (/[a-z]/i.test(cell) && !/\d/.test(cell) && nameParts.length < 2) {
+        if (nameParts.length === 0 || (nameParts[0].split(" ").length === 1 && !cell.includes(" "))) {
+          nameParts.push(cell);
+        }
+      }
+    }
+
+    if (!email && !phone) {
+      skipped++;
+      continue;
+    }
+    const key = email || phone;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    clients.push({ name: tidyName(nameParts.join(" ")), email, phone });
+  }
+  return { clients, skipped };
 }
 
 function smsLink(phone: string, body: string): string {
@@ -45,11 +111,13 @@ const inputClass =
 export default function ReviewTool() {
   const [password, setPassword] = useState("");
   const [list, setList] = useState("");
+  const [fileNote, setFileNote] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [notSent, setNotSent] = useState<string[]>([]);
   const [texted, setTexted] = useState<Set<string>>(new Set());
 
-  const clients = useMemo(() => parse(list), [list]);
+  const { clients, skipped } = useMemo(() => parse(list), [list]);
   const withEmail = clients.filter((c) => c.email);
   const phoneOnly = clients.filter((c) => !c.email && c.phone);
 
@@ -61,30 +129,60 @@ export default function ReviewTool() {
     );
   }
 
+  function resetResult() {
+    setStatus("idle");
+    setMessage("");
+    setNotSent([]);
+  }
+
+  async function loadFile(file: File) {
+    resetResult();
+    if (/\.(xlsx?|numbers)$/i.test(file.name)) {
+      setFileNote(
+        "That's an Excel file. Open it, select the rows with names and emails, copy, and paste them in the box above. Or save it as CSV and upload that.",
+      );
+      return;
+    }
+    setFileNote("");
+    setList(await file.text());
+  }
+
   async function sendEmails() {
     setStatus("sending");
     setMessage("");
+    setNotSent([]);
+    const failed: string[] = [];
+    let sent = 0;
     try {
-      const res = await fetch("/api/review-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          password,
-          clients: withEmail.map(({ name, email }) => ({ name, email })),
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      const results: { email: string; sent: boolean }[] = data.results ?? [];
-      const failed = results.filter((r) => !r.sent).map((r) => r.email);
+      for (let i = 0; i < withEmail.length; i += BATCH_SIZE) {
+        const batch = withEmail.slice(i, i + BATCH_SIZE);
+        setMessage(`Sending ${Math.min(i + BATCH_SIZE, withEmail.length)} of ${withEmail.length}...`);
+        const res = await fetch("/api/review-request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password, clients: batch.map(({ name, email }) => ({ name, email })) }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          // Stop here; everything not yet sent goes on the "not sent" list.
+          failed.push(...withEmail.slice(i).map((c) => c.email));
+          throw new Error(data.error || "Something went wrong.");
+        }
+        for (const r of (data.results ?? []) as { email: string; sent: boolean }[]) {
+          if (r.sent) sent++;
+          else failed.push(r.email);
+        }
+      }
+      setNotSent(failed);
       setMessage(
         failed.length
-          ? `Sent ${results.length - failed.length}. These didn't go through: ${failed.join(", ")}`
-          : `Sent ${results.length} review request${results.length === 1 ? "" : "s"}.`,
+          ? `Sent ${sent}. ${failed.length} didn't go through, listed below. The email service allows about 100 a day, so try those again tomorrow.`
+          : `Sent ${sent} review request${sent === 1 ? "" : "s"}.`,
       );
       setStatus("done");
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "Something went wrong.");
+      setNotSent(failed);
+      setMessage(`${sent ? `Sent ${sent}. ` : ""}${err instanceof Error ? err.message : "Something went wrong."}`);
       setStatus("error");
     }
   }
@@ -93,7 +191,7 @@ export default function ReviewTool() {
     <div className="mt-8 space-y-5">
       <div>
         <label className="mb-1 block text-xs text-black/60" htmlFor="rv-list">
-          Clients, one per line
+          Paste your client list
         </label>
         <textarea
           id="rv-list"
@@ -101,18 +199,50 @@ export default function ReviewTool() {
           value={list}
           onChange={(e) => {
             setList(e.target.value);
-            setStatus("idle");
-            setMessage("");
+            setFileNote("");
+            resetResult();
           }}
           placeholder={"Maria Lopez, maria@example.com\nJames Carter, 646-555-1234"}
           className={`${inputClass} resize-y font-mono`}
         />
-        {list.trim() && (
-          <p className="mt-2 text-xs text-black/50">
-            {withEmail.length} by email, {phoneOnly.length} by text
-          </p>
-        )}
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-black/50">
+          <span>
+            {list.trim()
+              ? `${withEmail.length} by email, ${phoneOnly.length} by text${skipped ? `, ${skipped} rows skipped (no email or phone)` : ""}`
+              : "Copy rows from Excel or Google Sheets and paste here. Column order doesn't matter."}
+          </span>
+          <label className="cursor-pointer underline underline-offset-2 hover:text-black">
+            Or upload a CSV file
+            <input
+              type="file"
+              accept=".csv,.txt,.xlsx,.xls,text/csv,text/plain"
+              className="sr-only"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) loadFile(file);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+        {fileNote && <p className="mt-2 text-xs text-black/70">{fileNote}</p>}
       </div>
+
+      {clients.length > 0 && (
+        <details className="rounded-xl border border-black/10 bg-white p-5 text-sm">
+          <summary className="cursor-pointer font-medium text-black">
+            Check the list ({clients.length} {clients.length === 1 ? "person" : "people"})
+          </summary>
+          <ul className="mt-3 max-h-64 space-y-1 overflow-y-auto text-black/70">
+            {clients.map((c) => (
+              <li key={c.email || c.phone} className="flex justify-between gap-4">
+                <span>{c.name || <em className="text-black/40">no name: email will say &ldquo;Hi,&rdquo;</em>}</span>
+                <span className="truncate text-black/50">{c.email || formatPhone(c.phone)}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {withEmail.length > 0 && (
         <div className="rounded-xl border border-black/10 bg-white p-5">
@@ -140,6 +270,17 @@ export default function ReviewTool() {
             <p className={`mt-3 text-sm ${status === "error" ? "text-red-700" : "text-black/70"}`} role="status">
               {message}
             </p>
+          )}
+          {notSent.length > 0 && (
+            <div className="mt-3">
+              <div className="text-xs text-black/60">Not sent yet (copy these and paste them in again later):</div>
+              <textarea
+                readOnly
+                rows={Math.min(6, notSent.length)}
+                value={notSent.join("\n")}
+                className={`${inputClass} mt-1 font-mono text-xs`}
+              />
+            </div>
           )}
         </div>
       )}
