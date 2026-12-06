@@ -9,7 +9,7 @@ const schema = {
   "@type": "LegalService",
   "@id": `${SITE_URL}/#firm`,
   name: "MassimiLaw",
-  legalName: "MassimiLaw PLLC",
+  legalName: "Massimi Law PLLC",
   url: SITE_URL,
   telephone: "+1-646-241-9800",
   email: "info@massimilaw.com",
