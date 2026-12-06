@@ -196,7 +196,7 @@ export default function MainNavigation() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           {/* Logo */}
           <Link href="/" className="text-black">
-            <span className="text-xl font-medium tracking-tight">MassimiLaw</span>
+            <span className="text-xl font-medium tracking-tight">Massimi Law PLLC</span>
           </Link>
 
           {/* Right side: Phone, Lang, Contact */}
@@ -279,7 +279,7 @@ export default function MainNavigation() {
         {/* Mobile Header */}
         <div className="flex h-16 items-center justify-between bg-[#f5f0e6] px-6">
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="text-black">
-            <span className="text-xl font-medium tracking-tight">MassimiLaw</span>
+            <span className="text-xl font-medium tracking-tight">Massimi Law PLLC</span>
           </Link>
           <button
             type="button"

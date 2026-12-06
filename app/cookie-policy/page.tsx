@@ -76,7 +76,7 @@ export default function CookiePolicyPage() {
               How We Use Cookies
             </h2>
             <p>
-              MassimiLaw PLLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) uses cookies on
+              Massimi Law PLLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) uses cookies on
               our website at massimilaw.com to improve your browsing experience, analyze
               site traffic, and understand where our visitors are coming from.
             </p>
@@ -187,7 +187,7 @@ export default function CookiePolicyPage() {
               If you have questions about our use of cookies, please contact us at:
             </p>
             <div className="mt-4 border-l-2 pl-5 py-2" style={{ borderColor: "#9A8866" }}>
-              <p className="font-medium">MassimiLaw PLLC</p>
+              <p className="font-medium">Massimi Law PLLC</p>
               <p>
                 Email:{" "}
                 <a href="mailto:info@massimilaw.com" className="underline underline-offset-2 hover:no-underline" style={{ color: "#9A8866" }}>
