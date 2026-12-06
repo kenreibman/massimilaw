@@ -46,7 +46,7 @@ export default function Contact() {
 
         {showForm && (
           <div className="rounded-2xl border border-black/15 bg-white p-6 shadow-xl shadow-black/5 sm:p-8">
-            <InquiryForm />
+            <InquiryForm placement="page_bottom" />
           </div>
         )}
       </div>

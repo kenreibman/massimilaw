@@ -52,12 +52,13 @@ const STEPS: Step[] = [
   },
 ];
 
-export default function InquiryForm() {
+export default function InquiryForm({ placement }: { placement: string }) {
   return (
     <StepForm
       steps={STEPS}
       endpoint="/api/inquiry"
       eventPrefix="form"
+      eventParams={{ placement }}
       submitLabel="Send to Jessica"
       honeypot="company"
       fallbackError={`Something went wrong. Please call ${PHONE}.`}

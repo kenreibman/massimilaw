@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { track } from "../lib/track";
 
 export type Values = Record<string, string>;
@@ -39,6 +39,8 @@ type Props = {
   initialValues?: Values;
   /** Turns the answers into the request body. Defaults to the answers as they are. */
   toPayload?: (values: Values) => Record<string, unknown>;
+  /** Sent with every event, for example where on the page the form is. Never personal data. */
+  eventParams?: Record<string, string>;
   /** Non-personal details sent with the submit event (for example the topic). */
   submitParams?: (values: Values) => Record<string, string>;
   onSent?: (values: Values) => void;
@@ -64,6 +66,7 @@ export default function StepForm({
   honeypot,
   initialValues = {},
   toPayload,
+  eventParams = {},
   submitParams,
   onSent,
   renderSent,
@@ -79,6 +82,10 @@ export default function StepForm({
   const interacted = useRef(false);
   const stepRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const uid = useId();
+  const fieldId = (name: string) => `sf-${uid}-${name}`;
+  const send = (event: string, params: Record<string, string> = {}) =>
+    track(`${eventPrefix}_${event}`, { ...eventParams, ...params });
 
   // Let saved details (for example a returning lawyer's own) fill in after load.
   const initialKey = JSON.stringify(initialValues);
@@ -102,7 +109,7 @@ export default function StepForm({
     interacted.current = true;
     if (started.current) return;
     started.current = true;
-    track(`${eventPrefix}_start`);
+    send("start");
   }
 
   function set(name: string, value: string) {
@@ -125,7 +132,7 @@ export default function StepForm({
     setDirection(next > index ? 1 : -1);
     setError("");
     setIndex(next);
-    if (next > index) track(`${eventPrefix}_step`, { step: steps[next].id, step_number: String(next + 1) });
+    if (next > index) send("step", { step: steps[next].id, step_number: String(next + 1) });
   }
 
   async function submit(current: Values) {
@@ -140,11 +147,11 @@ export default function StepForm({
       });
       const result = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(result.error || fallbackError);
-      track(`${eventPrefix}_submit`, submitParams ? submitParams(current) : {});
+      send("submit", submitParams ? submitParams(current) : {});
       onSent?.(current);
       setStatus("sent");
     } catch (err) {
-      track(`${eventPrefix}_error`, { step: step.id });
+      send("error", { step: step.id });
       setError(err instanceof Error ? err.message : fallbackError);
       setStatus("idle");
     }
@@ -267,13 +274,14 @@ export default function StepForm({
 
               {step.fields?.map((f) => (
                 <div key={f.name}>
-                  <label htmlFor={`sf-${f.name}`} className="mb-1.5 block text-sm font-medium text-black/80">
+                  <label htmlFor={fieldId(f.name)} className="mb-1.5 block text-sm font-medium text-black/80">
                     {f.label}
                   </label>
                   {f.type === "textarea" ? (
                     <textarea
-                      id={`sf-${f.name}`}
+                      id={fieldId(f.name)}
                       name={f.name}
+                      data-field={f.name}
                       rows={4}
                       value={values[f.name] ?? ""}
                       onChange={(e) => set(f.name, e.target.value)}
@@ -282,8 +290,9 @@ export default function StepForm({
                     />
                   ) : (
                     <input
-                      id={`sf-${f.name}`}
+                      id={fieldId(f.name)}
                       name={f.name}
+                      data-field={f.name}
                       type={f.type ?? "text"}
                       inputMode={f.type === "tel" ? "tel" : f.type === "email" ? "email" : undefined}
                       autoComplete={f.autoComplete}

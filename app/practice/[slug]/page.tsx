@@ -2,6 +2,7 @@
 
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import Link from "next/link";
+import InquiryForm from "../../components/InquiryForm";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -99,14 +100,15 @@ export default function PracticePage() {
 
       {/* HERO SECTION */}
       <section className="relative z-10 px-5 pb-16 pt-32">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.15fr_1fr]">
+         <div>
           {/* Breadcrumb */}
           <motion.nav
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
             className="mb-8 text-sm"
-            style={{ color: "rgba(26, 26, 26, 0.5)" }}
+            style={{ color: "rgba(26, 26, 26, 0.7)" }}
           >
             <Link href="/" className="hover:underline">
               Home
@@ -159,21 +161,10 @@ export default function PracticePage() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center"
           >
-            <Link
-              href="#contact"
-              className="group inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-medium transition-all duration-300"
-              style={{
-                backgroundColor: "#1A1A1A",
-                color: "#FAFAF8",
-              }}
-            >
-              Get Your Free Case Review
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
             <a
               href={`tel:${sharedData.phone.replace(/[^0-9]/g, "")}`}
-              className="inline-flex items-center justify-center gap-2 border px-8 py-4 text-base font-medium transition-all duration-300 hover:bg-black/5"
-              style={{ borderColor: "#1A1A1A" }}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium transition-all duration-300 hover:opacity-90"
+              style={{ backgroundColor: "#1A1A1A", color: "#FAFAF8" }}
             >
               <Phone className="h-4 w-4" />
               {sharedData.phone}
@@ -200,6 +191,19 @@ export default function PracticePage() {
                 </div>
               );
             })}
+          </motion.div>
+         </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="rounded-2xl border border-black/15 bg-white p-6 shadow-xl shadow-black/5 sm:p-8"
+          >
+            <div className="mb-4 text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "rgba(26, 26, 26, 0.7)" }}>
+              Free case review
+            </div>
+            <InquiryForm placement="practice_hero" />
           </motion.div>
         </div>
       </section>

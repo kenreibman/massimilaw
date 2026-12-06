@@ -125,7 +125,7 @@ export default function CaseEvaluation() {
               </div>
 
               <div className="text-left">
-                <InquiryForm />
+                <InquiryForm placement="home_case_evaluation" />
               </div>
             </div>
           </motion.div>
