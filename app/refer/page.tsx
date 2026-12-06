@@ -19,10 +19,7 @@ export default function ReferPage() {
       <div className="mx-auto max-w-5xl px-5">
         <div className="grid gap-8 md:grid-cols-5 md:items-start">
           <div className="md:col-span-2 md:pt-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "#7A6A4C" }}>
-              For lawyers
-            </p>
-            <h1 className="mt-3 font-serif text-4xl leading-tight text-black md:text-5xl">Send Jessica a client</h1>
+            <h1 className="font-serif text-4xl leading-tight text-black md:text-5xl">Send Jessica a client</h1>
             <p className="mt-4 text-base leading-relaxed text-black/75">
               Police misconduct, false arrest, malicious prosecution, job discrimination, harassment, pregnancy
               discrimination, retaliation and unpaid wages, anywhere in New York City, Long Island and Westchester.
@@ -35,20 +32,19 @@ export default function ReferPage() {
           </div>
         </div>
 
-        <ol className="mt-14 grid gap-4 md:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="rounded-xl border border-black/15 bg-white p-5">
-              <div className="text-sm font-medium text-black/60">{i + 1}</div>
-              <div className="mt-1 font-serif text-xl text-black">{step.title}</div>
+        <ul className="mt-14 grid gap-8 md:grid-cols-3">
+          {STEPS.map((step) => (
+            <li key={step.title} className="border-t border-black/20 pt-5">
+              <div className="font-serif text-xl text-black">{step.title}</div>
               <p className="mt-2 text-sm leading-relaxed text-black/75">{step.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
 
         <div className="mt-4 flex flex-col gap-4 rounded-xl bg-neutral-950 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="font-serif text-xl">Jessica Massimi, Esq.</div>
-            <div className="text-sm text-white/75">Massimi Law PLLC &middot; Save her number for next time.</div>
+            <div className="text-sm text-white/75">Massimi Law PLLC. Save her number for next time.</div>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a

@@ -97,9 +97,7 @@ export default function Hero() {
               variants={item}
               className="mt-8 rounded-2xl border border-black/15 bg-white p-5 shadow-xl shadow-black/5 sm:p-6"
             >
-              <div className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-black/70">
-                Or start your free case review here
-              </div>
+              <p className="mb-4 text-sm text-black/75">Or start your free case review here.</p>
               <InquiryForm placement="home_hero" />
             </motion.div>
           </motion.div>

@@ -111,17 +111,6 @@ export default function FAQ() {
   return (
     <section className="relative overflow-hidden bg-neutral-50 py-24" id="faq">
       {/* Background texture - subtle noise */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, black 1px, transparent 0)`,
-          backgroundSize: "32px 32px",
-        }}
-      />
-
-      {/* Decorative shapes */}
-      <div className="pointer-events-none absolute -top-40 right-0 h-80 w-80 rounded-full bg-black/[0.02]" />
-      <div className="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-black/[0.02]" />
 
       <div className="relative mx-auto max-w-4xl px-5">
         {/* Header */}
@@ -132,11 +121,6 @@ export default function FAQ() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <div className="mb-3 flex items-center justify-center text-xs text-black/60">
-            <span className="uppercase tracking-widest">
-              Frequently Asked Questions
-            </span>
-          </div>
 
           <h2 className="font-serif text-4xl leading-tight tracking-tight text-black md:text-5xl">
             Common questions,

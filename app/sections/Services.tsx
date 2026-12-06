@@ -33,11 +33,7 @@ export default function Services() {
       <div className="mx-auto max-w-6xl px-5">
         {/* Header */}
         <div className="max-w-3xl">
-          <p className="text-xs tracking-[0.25em] text-black/70">
-            PRACTICE AREAS
-          </p>
-
-          <h2 className="mt-6 font-serif text-4xl leading-[1.1] tracking-tight text-black md:text-5xl">
+          <h2 className="font-serif text-4xl leading-[1.1] tracking-tight text-black md:text-5xl">
             Fighting for justice across civil rights and employment law.
           </h2>
 

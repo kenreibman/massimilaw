@@ -20,18 +20,6 @@ export default function CaseEvaluation() {
       className="relative overflow-hidden bg-neutral-950 py-24 text-white"
       id="case-evaluation"
     >
-      {/* Background texture */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-          backgroundSize: "24px 24px",
-        }}
-      />
-
-      {/* Accent shape */}
-      <div className="pointer-events-none absolute -bottom-32 -right-32 rounded-full bg-white/[0.03]" />
-      <div className="pointer-events-none absolute -top-20 -left-20 h-40 w-40 rounded-full bg-white/[0.03]" />
 
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
@@ -42,10 +30,6 @@ export default function CaseEvaluation() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-wider text-white/85">
-              <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
-              Free Case Evaluation
-            </div>
 
             <h2 className="font-serif text-4xl leading-tight tracking-tight text-white md:text-5xl">
               Find out if you
@@ -118,7 +102,7 @@ export default function CaseEvaluation() {
                 Available Monday–Friday, 9am–6pm EST
               </p>
 
-              <div className="my-8 flex items-center gap-4 text-xs uppercase tracking-widest text-black/60">
+              <div className="my-8 flex items-center gap-4 text-sm text-black/70">
                 <span className="h-px flex-1 bg-black/15" />
                 Or answer 5 quick questions
                 <span className="h-px flex-1 bg-black/15" />

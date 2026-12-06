@@ -74,7 +74,6 @@ export default function PracticePage() {
             style={{ borderColor: "#1A1A1A" }}
           >
             View All Practice Areas
-            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -118,7 +117,7 @@ export default function PracticePage() {
               Practice Areas
             </Link>
             <span className="mx-2">/</span>
-            <span style={{ color: "#9A8866" }}>{practiceArea.title}</span>
+            <span style={{ color: "#7A6A4C" }}>{practiceArea.title}</span>
           </motion.nav>
 
           {/* H1 */}
@@ -138,7 +137,7 @@ export default function PracticePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="mt-4 text-xl md:text-2xl"
-            style={{ color: "#9A8866" }}
+            style={{ color: "#7A6A4C" }}
           >
             {practiceArea.tagline}
           </motion.p>
@@ -200,9 +199,9 @@ export default function PracticePage() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="rounded-2xl border border-black/15 bg-white p-6 shadow-xl shadow-black/5 sm:p-8"
           >
-            <div className="mb-4 text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "rgba(26, 26, 26, 0.7)" }}>
-              Free case review
-            </div>
+            <p className="mb-4 text-sm" style={{ color: "rgba(26, 26, 26, 0.75)" }}>
+              Free case review. Answer five short questions and Jessica gets back to you within one business day.
+            </p>
             <InquiryForm placement="practice_hero" />
           </motion.div>
         </div>
@@ -267,10 +266,9 @@ export default function PracticePage() {
             <Link
               href="#contact"
               className="group inline-flex shrink-0 items-center gap-2 px-6 py-3 text-sm font-medium transition-all duration-300"
-              style={{ backgroundColor: "#9A8866", color: "#FAFAF8" }}
+              style={{ backgroundColor: "#9A8866", color: "#1A1A1A" }}
             >
               Free Consultation
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>
         </div>
@@ -285,12 +283,6 @@ export default function PracticePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p
-              className="text-xs tracking-[0.3em]"
-              style={{ color: "#9A8866" }}
-            >
-              COMMON EXAMPLES
-            </p>
             <h2
               className="mt-4 text-3xl tracking-tight md:text-4xl"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -344,12 +336,6 @@ export default function PracticePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <p
-                className="text-xs tracking-[0.3em]"
-                style={{ color: "#9A8866" }}
-              >
-                EVALUATE YOUR SITUATION
-              </p>
               <h2
                 className="mt-4 text-3xl tracking-tight md:text-4xl"
                 style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -395,10 +381,9 @@ export default function PracticePage() {
               <Link
                 href="#contact"
                 className="group inline-flex items-center gap-2 text-base font-medium transition-all"
-                style={{ color: "#9A8866" }}
+                style={{ color: "#7A6A4C" }}
               >
                 Get a free case evaluation
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </motion.div>
           </div>
@@ -438,12 +423,11 @@ export default function PracticePage() {
                 style={{ borderColor: "#1A1A1A" }}
               >
                 Schedule Free Consultation
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <a
                 href={`tel:${sharedData.phone.replace(/[^0-9]/g, "")}`}
                 className="inline-flex items-center gap-2 text-sm"
-                style={{ color: "#9A8866" }}
+                style={{ color: "#7A6A4C" }}
               >
                 <Phone className="h-4 w-4" />
                 {sharedData.phone}
@@ -462,12 +446,6 @@ export default function PracticePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p
-              className="text-xs tracking-[0.3em]"
-              style={{ color: "#9A8866" }}
-            >
-              FREQUENTLY ASKED QUESTIONS
-            </p>
             <h2
               className="mt-4 text-3xl tracking-tight md:text-4xl"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -499,12 +477,6 @@ export default function PracticePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <p
-                className="text-xs tracking-[0.3em]"
-                style={{ color: "#9A8866" }}
-              >
-                SERVING NEW YORK
-              </p>
               <h2
                 className="mt-4 text-3xl tracking-tight md:text-4xl"
                 style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -517,22 +489,9 @@ export default function PracticePage() {
               </p>
             </motion.div>
 
-            <div className="mt-10 flex flex-wrap gap-3">
-              {sharedData.areasServed.map((area, index) => (
-                <motion.span
-                  key={area}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="inline-flex items-center gap-2 border px-4 py-2 text-sm"
-                  style={{ borderColor: "rgba(26, 26, 26, 0.2)" }}
-                >
-                  <MapPin className="h-3 w-3" style={{ color: "#9A8866" }} />
-                  {area}
-                </motion.span>
-              ))}
-            </div>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed">
+              {sharedData.areasServed.join(", ")}.
+            </p>
           </div>
         </div>
       </section>
@@ -549,9 +508,6 @@ export default function PracticePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <p className="text-sm tracking-[0.2em]" style={{ color: "#9A8866" }}>
-              READY TO TAKE ACTION?
-            </p>
             <h2
               className="mt-6 text-3xl tracking-tight md:text-5xl"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -571,10 +527,9 @@ export default function PracticePage() {
               <Link
                 href="#contact"
                 className="group inline-flex items-center gap-3 px-10 py-5 text-base font-medium transition-all duration-300"
-                style={{ backgroundColor: "#9A8866", color: "#FAFAF8" }}
+                style={{ backgroundColor: "#9A8866", color: "#1A1A1A" }}
               >
                 Start Your Free Consultation
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <a
                 href={`tel:${sharedData.phone.replace(/[^0-9]/g, "")}`}
@@ -611,9 +566,6 @@ export default function PracticePage() {
       {relatedAreas.length > 0 && (
         <section className="relative z-10 px-5 py-16">
           <div className="mx-auto max-w-4xl">
-            <p className="text-xs tracking-[0.3em]" style={{ color: "#9A8866" }}>
-              RELATED PRACTICE AREAS
-            </p>
             <h2
               className="mt-4 text-2xl tracking-tight"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}

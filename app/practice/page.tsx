@@ -164,8 +164,7 @@ export default function PracticeAreasPage() {
                 color: "#FAFAF8",
               }}
             >
-              Get Your Free Case Review
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              Get Your Free Case Review
             </Link>
             <a
               href={`tel:${sharedData.phone.replace(/[^0-9]/g, "")}`}
@@ -346,10 +345,9 @@ export default function PracticeAreasPage() {
             <Link
               href="#contact"
               className="group inline-flex shrink-0 items-center gap-2 px-6 py-3 text-sm font-medium transition-all duration-300"
-              style={{ backgroundColor: "#9A8866", color: "#FAFAF8" }}
+              style={{ backgroundColor: "#9A8866", color: "#1A1A1A" }}
             >
-              Free Case Evaluation
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              Free Case Evaluation
             </Link>
           </motion.div>
         </div>
@@ -370,12 +368,6 @@ export default function PracticeAreasPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <p
-                className="text-xs tracking-[0.3em]"
-                style={{ color: "#9A8866" }}
-              >
-                WHY CHOOSE US
-              </p>
               <h2
                 className="mt-4 text-3xl tracking-tight md:text-4xl"
                 style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -451,12 +443,6 @@ export default function PracticeAreasPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p
-              className="text-xs tracking-[0.3em]"
-              style={{ color: "#9A8866" }}
-            >
-              ALL PRACTICE AREAS
-            </p>
             <h2
               className="mt-4 text-3xl tracking-tight md:text-4xl"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -484,12 +470,6 @@ export default function PracticeAreasPage() {
                   style={{ borderColor: "rgba(26, 26, 26, 0.1)" }}
                 >
                   <div className="flex items-center gap-4">
-                    <span
-                      className="text-sm tabular-nums"
-                      style={{ color: "#9A8866", opacity: 0.8 }}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     <span className="text-base font-medium">{area.title}</span>
                   </div>
                   <ArrowRight
@@ -518,12 +498,6 @@ export default function PracticeAreasPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <p
-                className="text-xs tracking-[0.3em]"
-                style={{ color: "#9A8866" }}
-              >
-                SERVING NEW YORK
-              </p>
               <h2
                 className="mt-4 text-3xl tracking-tight md:text-4xl"
                 style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -568,9 +542,6 @@ export default function PracticeAreasPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <p className="text-sm tracking-[0.2em]" style={{ color: "#9A8866" }}>
-              READY TO TAKE ACTION?
-            </p>
             <h2
               className="mt-6 text-3xl tracking-tight md:text-5xl"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -590,10 +561,9 @@ export default function PracticeAreasPage() {
               <Link
                 href="#contact"
                 className="group inline-flex items-center gap-3 px-10 py-5 text-base font-medium transition-all duration-300"
-                style={{ backgroundColor: "#9A8866", color: "#FAFAF8" }}
+                style={{ backgroundColor: "#9A8866", color: "#1A1A1A" }}
               >
-                Start Your Free Consultation
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                Start Your Free Consultation
               </Link>
               <a
                 href={`tel:${sharedData.phone.replace(/[^0-9]/g, "")}`}

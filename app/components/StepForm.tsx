@@ -50,7 +50,7 @@ type Props = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-black/25 bg-white px-4 py-3.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none focus:ring-2 focus:ring-black/10";
+  "w-full rounded-lg border border-black/50 bg-white px-4 py-3.5 text-base text-black placeholder:text-black/55 focus:border-black focus:outline-none focus:ring-2 focus:ring-black/10";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -261,7 +261,7 @@ export default function StepForm({
                         className={`flex w-full items-center justify-between rounded-lg border px-4 py-3.5 text-left text-base transition-colors ${
                           selected
                             ? "border-black bg-black text-white"
-                            : "border-black/25 bg-white text-black hover:border-black"
+                            : "border-black/50 bg-white text-black hover:border-black"
                         }`}
                       >
                         {option}
@@ -306,7 +306,7 @@ export default function StepForm({
               ))}
 
               {step.checkbox && (
-                <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-black/25 p-4 text-base text-black">
+                <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-black/50 p-4 text-base text-black">
                   <input
                     type="checkbox"
                     checked={values[step.checkbox.name] === "yes"}

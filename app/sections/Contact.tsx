@@ -12,8 +12,6 @@ export default function Contact() {
     <section className="bg-neutral-100 py-24" id="contact">
       <div className={`mx-auto px-5 ${showForm ? "grid max-w-6xl items-start gap-12 lg:grid-cols-2" : "max-w-2xl text-center"}`}>
         <div className={showForm ? "lg:pt-6" : ""}>
-          <div className="mb-3 text-xs font-medium uppercase tracking-widest text-black/70">Free Consultation</div>
-
           <h2 className="font-serif text-4xl leading-tight tracking-tight text-black md:text-5xl">
             Let&apos;s talk about your case.
           </h2>

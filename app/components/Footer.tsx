@@ -35,9 +35,9 @@ export default function Footer() {
     <footer className="bg-neutral-950 text-white">
       <div className="mx-auto max-w-6xl px-5 py-20">
         {/* Top */}
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
-          <div className="md:col-span-5">
+          <div className="lg:col-span-5">
             <div className="font-serif text-2xl tracking-tight text-white">
               Massimi Law PLLC
             </div>
@@ -49,8 +49,8 @@ export default function Footer() {
           </div>
 
           {/* Employment Law */}
-          <div className="md:col-span-3">
-            <div className="mb-4 text-xs uppercase tracking-widest text-white/75">
+          <div className="lg:col-span-3">
+            <div className="mb-4 text-sm font-medium text-white">
               Employment Law
             </div>
             <ul className="space-y-3 text-sm">
@@ -68,8 +68,8 @@ export default function Footer() {
           </div>
 
           {/* Civil Rights */}
-          <div className="md:col-span-2">
-            <div className="mb-4 text-xs uppercase tracking-widest text-white/75">
+          <div className="lg:col-span-2">
+            <div className="mb-4 text-sm font-medium text-white">
               Civil Rights
             </div>
             <ul className="space-y-3 text-sm">
@@ -87,8 +87,8 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="md:col-span-2">
-            <div className="mb-4 text-xs uppercase tracking-widest text-white/75">
+          <div className="lg:col-span-2">
+            <div className="mb-4 text-sm font-medium text-white">
               Contact
             </div>
 
