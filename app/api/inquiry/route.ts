@@ -76,8 +76,8 @@ export async function POST(request: Request) {
       from,
       to: [email],
       reply_to: to,
-      subject: "We received your message - Massimi Law",
-      text: `Thank you for reaching out to Massimi Law. We received your message and will get back to you within 1 business day.\n\nIf your matter is urgent, please call ${PHONE}.\n\nMassimi Law`,
+      subject: "We received your message - Massimi Law PLLC",
+      text: `Thank you for reaching out to Massimi Law PLLC. We received your message and will get back to you within 1 business day.\n\nIf your matter is urgent, please call ${PHONE}.\n\nMassimi Law PLLC`,
     });
   }
 

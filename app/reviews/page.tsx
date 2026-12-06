@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ReviewTool from "./ReviewTool";
 
 export const metadata: Metadata = {
-  title: "Review requests - Massimi Law",
+  title: "Review requests - Massimi Law PLLC",
   robots: { index: false, follow: false },
 };
 

@@ -23,7 +23,7 @@ ${url}
 
 Thank you,
 Jessica Massimi
-Massimi Law`;
+Massimi Law PLLC`;
 }
 
 export function reviewTextMessage(name: string, url: string): string {
