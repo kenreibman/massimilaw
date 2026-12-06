@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { CheckCircle, Phone } from "lucide-react";
 import { useMotionEnabled } from "../hooks/useMotionEnabled";
+import InquiryForm from "../components/InquiryForm";
 
 const benefits = [
   "Confidential, no-obligation consultation",
@@ -53,7 +54,7 @@ export default function CaseEvaluation() {
             </h2>
 
             <p className="mt-5 max-w-md text-base leading-relaxed text-black/60">
-              Call us for a free, confidential consultation. We'll review your
+              Call or send us a message for a free, confidential consultation. We'll review your
               situation and explain your options—no pressure, no obligation.
             </p>
 
@@ -96,30 +97,34 @@ export default function CaseEvaluation() {
             className="relative"
           >
             {/* Call CTA container */}
-            <div className="flex flex-col items-center justify-center rounded-xl border border-black/10 bg-white shadow-xl shadow-black/5 p-12 text-center min-h-[400px]">
-              <div className="mb-6 grid h-20 w-20 place-items-center rounded-full bg-black/5">
-                <Phone className="h-10 w-10 text-black/60" />
-              </div>
-
-              <h3 className="font-serif text-3xl text-black mb-4">
+            <div className="rounded-xl border border-black/10 bg-white p-6 text-center shadow-xl shadow-black/5 sm:p-10">
+              <h3 className="font-serif text-3xl text-black">
                 Call us today
               </h3>
 
-              <p className="text-base text-black/60 mb-8 max-w-sm">
+              <p className="mx-auto mt-3 max-w-sm text-base text-black/60">
                 Speak directly with our team for a free case evaluation. We're ready to help.
               </p>
 
               <a
                 href="tel:+16462419800"
-                className="inline-flex items-center gap-3 bg-black px-10 py-5 text-lg font-medium text-white rounded-lg hover:bg-black/80 transition-colors"
+                className="mt-6 flex w-full items-center justify-center gap-3 rounded-lg bg-black px-6 py-5 text-lg font-medium text-white transition-colors hover:bg-black/80"
               >
                 <Phone className="h-6 w-6" />
                 (646) 241-9800
               </a>
 
-              <p className="mt-6 text-xs text-black/40">
+              <p className="mt-3 text-xs text-black/40">
                 Available Monday–Friday, 9am–6pm EST
               </p>
+
+              <div className="my-8 flex items-center gap-4 text-xs uppercase tracking-widest text-black/40">
+                <span className="h-px flex-1 bg-black/10" />
+                Or send a message
+                <span className="h-px flex-1 bg-black/10" />
+              </div>
+
+              <InquiryForm />
             </div>
           </motion.div>
         </div>
