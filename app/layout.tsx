@@ -5,6 +5,7 @@ import MainNavigation from "./components/MainNavigation";
 import Footer from "./components/Footer";
 import FirmSchema from "./components/FirmSchema";
 import { SITE_URL } from "./lib/site";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import Contact from "./sections/Contact";
 
 const geistSans = Geist({
@@ -43,6 +44,7 @@ export default function RootLayout({
         <Contact />
         <Footer />
         <FirmSchema />
+        <VercelAnalytics />
       </body>
     </html>
   );
