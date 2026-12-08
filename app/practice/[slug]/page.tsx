@@ -204,7 +204,7 @@ export default function PracticePage() {
             <p className="mb-4 text-sm" style={{ color: "rgba(26, 26, 26, 0.75)" }}>
               Free case review. Answer five short questions and Jessica gets back to you within one business day.
             </p>
-                <InquiryForm placement="practice_hero" practicePage={practiceArea.h1} />
+            <InquiryForm placement="practice_hero" practicePage={practiceArea.h1} practiceSlug={practiceArea.slug} />
           </motion.div>
           )}
         </div>

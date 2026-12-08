@@ -31,6 +31,7 @@ export async function POST(request: Request) {
   const issue = field(body.issue, 120);
   const when = field(body.when, 60) || "Not answered";
   const practicePage = field(body.practicePage, 120) || "Homepage";
+  const practiceDetails = field(body.practiceDetails, 500);
 
   if (!name || (!phone && !email) || !message) {
     return fail("Please add your name, a phone number or email, and a short description.", 400);
@@ -53,6 +54,7 @@ export async function POST(request: Request) {
     ["Phone", phone || "-"],
     ["Email", email || "-"],
     ["About", issue ? `${topic}: ${issue}` : topic],
+    ...(practiceDetails ? [["Additional details", practiceDetails] as [string, string]] : []),
     ["When", when],
     ["How they heard about you", source],
     ["What happened", message],
