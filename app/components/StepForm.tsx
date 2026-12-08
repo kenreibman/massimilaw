@@ -25,6 +25,8 @@ export type Step = {
   choices?: { name: string; options: readonly string[] };
   checkbox?: { name: string; label: string };
   optional?: boolean;
+  /** Shown only when this returns true (for example a follow-up that depends on an earlier answer). */
+  when?: (values: Values) => boolean;
   validate?: (values: Values) => string | null;
 };
 
@@ -59,7 +61,7 @@ export function checkEmail(value: string | undefined): boolean {
 }
 
 export default function StepForm({
-  steps,
+  steps: allSteps,
   endpoint,
   eventPrefix,
   submitLabel,
@@ -93,9 +95,14 @@ export default function StepForm({
     if (initialKey !== "{}") setValues((current) => ({ ...JSON.parse(initialKey), ...current }));
   }, [initialKey]);
 
-  const step = steps[index];
-  const isLast = index === steps.length - 1;
-  const progress = Math.round(((index + (status === "sent" ? 1 : 0)) / steps.length) * 100);
+  const visible = (v: Values) => allSteps.filter((s) => !s.when || s.when(v));
+  const steps = visible(values);
+  const step = steps[Math.min(index, steps.length - 1)];
+  const isLast = index >= steps.length - 1;
+  // Before a follow-up question has been triggered, count it anyway so "Step 1 of N" doesn't jump up a step later.
+  const pendingFollowUp = index === 0 && allSteps.some((s) => s.when) && steps.every((s) => !s.when);
+  const shownTotal = steps.length + (pendingFollowUp ? 1 : 0);
+  const progress = Math.round(((index + (status === "sent" ? 1 : 0)) / shownTotal) * 100);
 
   // Move focus to the new question, but only once the person is using the form,
   // so the page never jumps to the form on load.
@@ -128,11 +135,13 @@ export default function StepForm({
     return null;
   }
 
-  function goTo(next: number) {
+  function goTo(next: number, current: Values = values) {
+    const target = visible(current)[next];
+    if (!target) return;
     setDirection(next > index ? 1 : -1);
     setError("");
     setIndex(next);
-    if (next > index) send("step", { step: steps[next].id, step_number: String(next + 1) });
+    if (next > index) send("step", { step: target.id, step_number: String(next + 1) });
   }
 
   async function submit(current: Values) {
@@ -173,7 +182,8 @@ export default function StepForm({
     const updated = { ...values, [name]: option };
     setValues(updated);
     setError("");
-    if (!isLast) window.setTimeout(() => goTo(index + 1), 160);
+    // Work out the next step from the new answer: it can change which steps follow.
+    if (index < visible(updated).length - 1) window.setTimeout(() => goTo(index + 1, updated), 160);
   }
 
   function reset() {
@@ -213,7 +223,7 @@ export default function StepForm({
     >
       <div className="flex items-center justify-between text-sm text-black/70">
         <span aria-live="polite">
-          Step {index + 1} of {steps.length}
+          Step {index + 1} of {shownTotal}
         </span>
         {index > 0 && (
           <button

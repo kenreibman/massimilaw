@@ -107,7 +107,7 @@ export default function CaseEvaluation() {
               <>
               <div className="my-8 flex items-center gap-4 text-sm text-black/70">
                 <span className="h-px flex-1 bg-black/15" />
-                Or answer 5 quick questions
+                Or answer a few quick questions
                 <span className="h-px flex-1 bg-black/15" />
               </div>
 
