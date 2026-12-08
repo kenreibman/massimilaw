@@ -100,7 +100,7 @@ export default function CaseEvaluation() {
               </a>
 
               <p className="mt-3 text-xs text-black/55">
-                Available Monday–Friday, 9am–6pm EST
+                Available 24/7
               </p>
 
               {FORMS_LIVE && (
