@@ -106,6 +106,15 @@ export default function Footer() {
                   +1 (646) 241-9800
                 </a>
               </div>
+              {/* Mailing address only (not an office clients visit). Keep it out of FirmSchema so Google
+                  doesn't read it as a location: the Business Profile is a service-area profile. */}
+              <address className="not-italic leading-relaxed text-white/85">
+                <span className="text-white/75">Mailing address</span>
+                <br />
+                99 Wall Street, Suite 1264
+                <br />
+                New York, NY 10005
+              </address>
               <div className="pt-2 text-xs text-white/75">
                 © {new Date().getFullYear()} Massimi Law PLLC
               </div>
