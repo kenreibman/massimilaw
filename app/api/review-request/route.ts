@@ -63,6 +63,9 @@ export async function POST(request: Request) {
       subject: REVIEW_EMAIL_SUBJECT,
       text,
       html,
+      // Lets Gmail and others show "Unsubscribe" instead of people reaching for "Report spam",
+      // which is what actually hurts the domain. A reply with that subject comes to Jessica.
+      headers: { "List-Unsubscribe": `<mailto:${replyTo}?subject=Unsubscribe>` },
     });
     results.push({ email: client.email, sent });
     // Stay under Resend's per-second sending limit.
