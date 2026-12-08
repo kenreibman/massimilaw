@@ -20,10 +20,16 @@ const schema = {
     addressRegion: "NY",
     addressCountry: "US",
   },
+  // Same list as the Google Business Profile's service areas, so the two agree.
   areaServed: [
-    { "@type": "City", name: "New York" },
-    { "@type": "AdministrativeArea", name: "Long Island" },
-    { "@type": "AdministrativeArea", name: "Westchester County" },
+    { "@type": "City", name: "Manhattan, NY" },
+    { "@type": "City", name: "Brooklyn, NY" },
+    { "@type": "City", name: "Queens, NY" },
+    { "@type": "City", name: "The Bronx, NY" },
+    { "@type": "City", name: "Staten Island, NY" },
+    { "@type": "AdministrativeArea", name: "Nassau County, NY" },
+    { "@type": "AdministrativeArea", name: "Suffolk County, NY" },
+    { "@type": "AdministrativeArea", name: "Westchester County, NY" },
   ],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",

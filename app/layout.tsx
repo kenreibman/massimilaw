@@ -4,7 +4,7 @@ import "./globals.css";
 import MainNavigation from "./components/MainNavigation";
 import Footer from "./components/Footer";
 import FirmSchema from "./components/FirmSchema";
-import { SITE_URL } from "./lib/site";
+import { OG_IMAGE, SITE_URL } from "./lib/site";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import Contact from "./sections/Contact";
 import Analytics from "./components/Analytics";
@@ -27,7 +27,8 @@ export const metadata: Metadata = {
   },
   description:
     "Jessica Massimi represents New Yorkers in employment discrimination, sexual harassment, pregnancy discrimination, wrongful termination, police misconduct and false arrest cases. Free case review. No fee unless we win.",
-  openGraph: { siteName: "Massimi Law PLLC", locale: "en_US", type: "website" },
+  openGraph: { siteName: "Massimi Law PLLC", locale: "en_US", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 export default function RootLayout({

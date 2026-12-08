@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/app/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "About Jessica Massimi | NYC Civil Rights & Employment Attorney" },
@@ -22,21 +23,14 @@ export const metadata: Metadata = {
     lastName: "Massimi",
     locale: "en_US",
     siteName: "Massimi Law PLLC",
-    images: [
-      {
-        url: "/images/hero.webp",
-        width: 800,
-        height: 1000,
-        alt: "Jessica Massimi - Civil Rights Attorney",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "About Jessica Massimi | Civil Rights Attorney NYC",
     description:
       "15+ years fighting for civil rights and employment discrimination cases in NYC. CUNY Law graduate. Free consultation.",
-    images: ["/images/hero.webp"],
+    images: [OG_IMAGE.url],
   },
   alternates: {
     canonical: "/about",
