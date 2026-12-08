@@ -70,24 +70,29 @@ const STEPS: Step[] = [
     id: "what_happened",
     question: "In a few sentences, what happened?",
     hint: "No need for every detail. Jessica will go over it with you. What you share stays confidential.",
-    fields: [{ name: "message", label: "What happened", type: "textarea" }],
-    validate: (v) => (v.message?.trim() ? null : "Please add a sentence or two."),
+    fields: [
+      {
+        name: "message",
+        label: "What happened",
+        type: "textarea",
+        required: true,
+        requiredMessage: "Please add a sentence or two.",
+      },
+    ],
   },
   {
     id: "contact",
     question: "How can Jessica reach you?",
-    hint: "A phone number is fastest.",
+    hint: "Add a phone number or an email. A phone number is fastest.",
     fields: [
-      { name: "name", label: "Your name", autoComplete: "name" },
+      { name: "name", label: "Your name", autoComplete: "name", required: true, requiredMessage: "Please add your name." },
       { name: "phone", label: "Phone", type: "tel", autoComplete: "tel" },
-      { name: "email", label: "Email (optional if you gave a phone)", type: "email", autoComplete: "email" },
+      { name: "email", label: "Email", type: "email", autoComplete: "email" },
     ],
     validate: (v) =>
-      !v.name?.trim()
-        ? "Please add your name."
-        : v.phone?.trim() || v.email?.trim()
-          ? null
-          : "Please add a phone number or an email.",
+      v.phone?.trim() || v.email?.trim()
+        ? null
+        : { message: "Please add a phone number or an email so Jessica can reach you.", fields: ["phone", "email"] },
   },
   {
     id: "source",

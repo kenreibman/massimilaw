@@ -11,8 +11,7 @@ const STEPS: Step[] = [
   {
     id: "client_name",
     question: "Who are you sending to Jessica?",
-    fields: [{ name: "clientName", label: "Client's name" }],
-    validate: (v) => (v.clientName?.trim() ? null : "Please add your client's name."),
+    fields: [{ name: "clientName", label: "Client's name", required: true, requiredMessage: "Please add your client's name." }],
   },
   {
     id: "client_contact",
@@ -23,7 +22,9 @@ const STEPS: Step[] = [
       { name: "clientEmail", label: "Client's email", type: "email" },
     ],
     validate: (v) =>
-      v.clientPhone?.trim() || v.clientEmail?.trim() ? null : "Please add a phone number or an email for your client.",
+      v.clientPhone?.trim() || v.clientEmail?.trim()
+        ? null
+        : { message: "Please add a phone number or an email for your client.", fields: ["clientPhone", "clientEmail"] },
   },
   {
     id: "what_happened",
@@ -36,20 +37,25 @@ const STEPS: Step[] = [
     id: "lawyer",
     question: "And you are?",
     fields: [
-      { name: "lawyerName", label: "Your name", autoComplete: "name" },
-      { name: "lawyerFirm", label: "Firm (optional)", autoComplete: "organization" },
+      { name: "lawyerName", label: "Your name", autoComplete: "name", required: true, requiredMessage: "Please add your name." },
+      { name: "lawyerFirm", label: "Firm", autoComplete: "organization" },
     ],
-    validate: (v) => (v.lawyerName?.trim() ? null : "Please add your name."),
   },
   {
     id: "lawyer_contact",
     question: "Where should Jessica confirm?",
     hint: "You'll get a confirmation now, and she'll let you know once they've connected.",
     fields: [
-      { name: "lawyerEmail", label: "Your email", type: "email", autoComplete: "email" },
-      { name: "lawyerPhone", label: "Your phone (optional)", type: "tel", autoComplete: "tel" },
+      {
+        name: "lawyerEmail",
+        label: "Your email",
+        type: "email",
+        autoComplete: "email",
+        required: true,
+        requiredMessage: "Please add your email.",
+      },
+      { name: "lawyerPhone", label: "Your phone", type: "tel", autoComplete: "tel" },
     ],
-    validate: (v) => (v.lawyerEmail?.trim() ? null : "Please add your email."),
   },
   {
     id: "consent",

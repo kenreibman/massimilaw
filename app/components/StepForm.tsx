@@ -13,7 +13,14 @@ export type StepField = {
   type?: "text" | "tel" | "email" | "textarea";
   placeholder?: string;
   autoComplete?: string;
+  /** Shows a * and blocks Next while empty. */
+  required?: boolean;
+  /** Message under the field when it's required and empty. */
+  requiredMessage?: string;
 };
+
+/** A step-level problem; `fields` are outlined in red (for example "phone or email" missing). */
+export type StepProblem = { message: string; fields: string[] };
 
 export type Step = {
   /** Short id, sent to analytics as the step name. Never personal data. */
@@ -27,7 +34,7 @@ export type Step = {
   optional?: boolean;
   /** Shown only when this returns true (for example a follow-up that depends on an earlier answer). */
   when?: (values: Values) => boolean;
-  validate?: (values: Values) => string | null;
+  validate?: (values: Values) => string | StepProblem | null;
 };
 
 type Props = {
@@ -51,14 +58,26 @@ type Props = {
   fallbackError: string;
 };
 
-const inputClass =
-  "w-full rounded-lg border border-black/50 bg-white px-4 py-3.5 text-base text-black placeholder:text-black/55 focus:border-black focus:outline-none focus:ring-2 focus:ring-black/10";
+const inputBase =
+  "w-full rounded-lg border bg-white px-4 py-3.5 text-base text-black placeholder:text-black/55 focus:outline-none focus:ring-2";
+const inputOk = "border-black/50 focus:border-black focus:ring-black/10";
+const inputBad = "border-red-600 bg-red-50/40 focus:border-red-600 focus:ring-red-600/20";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function checkEmail(value: string | undefined): boolean {
   return !value || EMAIL_RE.test(value.trim());
 }
+
+/** 10 to 15 digits, so "(646) 241-9800", "646.241.9800" and "+1 646 241 9800" all pass. */
+export function checkPhone(value: string | undefined): boolean {
+  if (!value?.trim()) return true;
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 10 && digits.length <= 15;
+}
+
+/** Field name -> message. An empty message outlines the field without its own line (the step message explains). */
+type FieldErrors = Record<string, string>;
 
 export default function StepForm({
   steps: allSteps,
@@ -78,6 +97,7 @@ export default function StepForm({
   const [index, setIndex] = useState(0);
   const [values, setValues] = useState<Values>(initialValues);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [direction, setDirection] = useState(1);
   const started = useRef(false);
@@ -86,6 +106,7 @@ export default function StepForm({
   const reduceMotion = useReducedMotion();
   const uid = useId();
   const fieldId = (name: string) => `sf-${uid}-${name}`;
+  const stepErrorId = `sf-${uid}-step-error`;
   const send = (event: string, params: Record<string, string> = {}) =>
     track(`${eventPrefix}_${event}`, { ...eventParams, ...params });
 
@@ -122,17 +143,34 @@ export default function StepForm({
   function set(name: string, value: string) {
     markStarted();
     setError("");
+    // Typing in a field clears its own error, and any "one of these" outline shared with other fields.
+    setFieldErrors((current) => {
+      if (!(name in current) && !Object.values(current).includes("")) return current;
+      const next: FieldErrors = {};
+      for (const [k, v] of Object.entries(current)) if (k !== name && v !== "") next[k] = v;
+      return next;
+    });
     setValues((current) => ({ ...current, [name]: value }));
   }
 
-  function problem(current: Values): string | null {
-    if (step.fields) {
-      for (const f of step.fields) {
-        if (f.type === "email" && !checkEmail(current[f.name])) return "Please check the email address.";
-      }
+  /** Field problems first (required, email, phone), then the step's own rule. */
+  function problems(current: Values): { message: string; fields: FieldErrors } | null {
+    const fields: FieldErrors = {};
+    for (const f of step.fields ?? []) {
+      const value = current[f.name]?.trim() ?? "";
+      if (f.required && !value) fields[f.name] = f.requiredMessage ?? "This field is required.";
+      else if (f.type === "email" && !checkEmail(value)) fields[f.name] = "Enter a valid email, like name@example.com.";
+      else if (f.type === "tel" && !checkPhone(value)) fields[f.name] = "Enter a phone number with area code.";
     }
-    if (step.validate) return step.validate(current);
-    return null;
+    // Show every problem on the step at once, not one per click.
+    const rule = step.validate?.(current);
+    let message = "";
+    if (typeof rule === "string") message = rule;
+    else if (rule) {
+      message = rule.message;
+      for (const name of rule.fields) if (!(name in fields)) fields[name] = "";
+    }
+    return message || Object.keys(fields).length ? { message, fields } : null;
   }
 
   function goTo(next: number, current: Values = values) {
@@ -140,6 +178,7 @@ export default function StepForm({
     if (!target) return;
     setDirection(next > index ? 1 : -1);
     setError("");
+    setFieldErrors({});
     setIndex(next);
     if (next > index) send("step", { step: target.id, step_number: String(next + 1) });
   }
@@ -168,9 +207,13 @@ export default function StepForm({
 
   function next(current: Values = values) {
     interacted.current = true;
-    const issue = problem(current);
+    const issue = problems(current);
     if (issue) {
-      setError(issue);
+      setError(issue.message);
+      setFieldErrors(issue.fields);
+      // Put the cursor in the first field that needs fixing.
+      const first = Object.keys(issue.fields)[0];
+      if (first) window.setTimeout(() => stepRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus(), 0);
       return;
     }
     if (isLast) void submit(current);
@@ -188,6 +231,7 @@ export default function StepForm({
 
   function reset() {
     setValues(initialValues);
+    setFieldErrors({});
     setIndex(0);
     setStatus("idle");
     started.current = false;
@@ -282,41 +326,72 @@ export default function StepForm({
                 </div>
               )}
 
-              {step.fields?.map((f) => (
-                <div key={f.name}>
-                  <label htmlFor={fieldId(f.name)} className="mb-1.5 block text-sm font-medium text-black/80">
-                    {f.label}
-                  </label>
-                  {f.type === "textarea" ? (
-                    <textarea
-                      id={fieldId(f.name)}
-                      name={f.name}
-                      data-field={f.name}
-                      rows={4}
-                      value={values[f.name] ?? ""}
-                      onChange={(e) => set(f.name, e.target.value)}
-                      placeholder={f.placeholder}
-                      className={`${inputClass} resize-y`}
-                    />
-                  ) : (
-                    <input
-                      id={fieldId(f.name)}
-                      name={f.name}
-                      data-field={f.name}
-                      type={f.type ?? "text"}
-                      inputMode={f.type === "tel" ? "tel" : f.type === "email" ? "email" : undefined}
-                      autoComplete={f.autoComplete}
-                      value={values[f.name] ?? ""}
-                      onChange={(e) => set(f.name, e.target.value)}
-                      placeholder={f.placeholder}
-                      className={inputClass}
-                    />
-                  )}
-                </div>
-              ))}
+              {step.fields?.map((f) => {
+                const bad = f.name in fieldErrors;
+                const message = fieldErrors[f.name];
+                const errorId = `${fieldId(f.name)}-error`;
+                const common = {
+                  id: fieldId(f.name),
+                  name: f.name,
+                  "data-field": f.name,
+                  value: values[f.name] ?? "",
+                  placeholder: f.placeholder,
+                  required: f.required,
+                  "aria-required": f.required || undefined,
+                  "aria-invalid": bad || undefined,
+                  "aria-describedby": message ? errorId : error && bad ? stepErrorId : undefined,
+                };
+                return (
+                  <div key={f.name}>
+                    <label htmlFor={fieldId(f.name)} className="mb-1.5 block text-sm font-medium text-black/80">
+                      {f.label}
+                      {f.required && (
+                        <>
+                          <span aria-hidden="true" className="ml-0.5 text-red-700">
+                            *
+                          </span>
+                          <span className="sr-only"> (required)</span>
+                        </>
+                      )}
+                    </label>
+                    {f.type === "textarea" ? (
+                      <textarea
+                        {...common}
+                        rows={4}
+                        onChange={(e) => set(f.name, e.target.value)}
+                        className={`${inputBase} ${bad ? inputBad : inputOk} resize-y`}
+                      />
+                    ) : (
+                      <input
+                        {...common}
+                        type={f.type ?? "text"}
+                        inputMode={f.type === "tel" ? "tel" : f.type === "email" ? "email" : undefined}
+                        autoComplete={f.autoComplete}
+                        onChange={(e) => set(f.name, e.target.value)}
+                        className={`${inputBase} ${bad ? inputBad : inputOk}`}
+                      />
+                    )}
+                    {message && (
+                      <p id={errorId} className="mt-1.5 text-sm text-red-700">
+                        {message}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+
+              {step.fields?.some((f) => f.required) && step.fields.length > 1 && (
+                <p className="text-xs text-black/60">
+                  <span aria-hidden="true" className="text-red-700">*</span> Required
+                </p>
+              )}
 
               {step.checkbox && (
-                <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-black/50 p-4 text-base text-black">
+                <label
+                  className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 text-base text-black ${
+                    error ? "border-red-600 bg-red-50/40" : "border-black/50"
+                  }`}
+                >
                   <input
                     type="checkbox"
                     checked={values[step.checkbox.name] === "yes"}
@@ -344,8 +419,14 @@ export default function StepForm({
       />
 
       {error && (
-        <p className="mt-4 text-sm text-red-700" role="alert">
+        <p id={stepErrorId} className="mt-4 text-sm text-red-700" role="alert">
           {error}
+        </p>
+      )}
+      {/* Screen readers hear field errors too, not only the red outline. */}
+      {!error && Object.values(fieldErrors).some(Boolean) && (
+        <p className="sr-only" role="alert">
+          {Object.values(fieldErrors).filter(Boolean).join(" ")}
         </p>
       )}
 
