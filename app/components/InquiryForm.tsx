@@ -102,7 +102,7 @@ const STEPS: Step[] = [
   },
 ];
 
-export default function InquiryForm({ placement }: { placement: string }) {
+export default function InquiryForm({ placement, practicePage }: { placement: string; practicePage?: string }) {
   return (
     <StepForm
       steps={STEPS}
@@ -122,6 +122,7 @@ export default function InquiryForm({ placement }: { placement: string }) {
         // Only the follow-up that matches the topic (an earlier answer may linger after Back).
         issue: v.topic === WORK ? v.work_issue : v.topic === POLICE ? v.police_issue : "",
         when: v.when,
+        practicePage: practicePage || "Homepage",
       })}
       submitParams={(v) => ({
         topic: v.topic || "Not answered",

@@ -30,6 +30,7 @@ export async function POST(request: Request) {
   const topic = field(body.topic, 80) || "Not answered";
   const issue = field(body.issue, 120);
   const when = field(body.when, 60) || "Not answered";
+  const practicePage = field(body.practicePage, 120) || "Homepage";
 
   if (!name || (!phone && !email) || !message) {
     return fail("Please add your name, a phone number or email, and a short description.", 400);
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
   }
 
   const rows: [string, string][] = [
+    ["Practice page", practicePage],
     ["Name", name],
     ["Phone", phone || "-"],
     ["Email", email || "-"],
@@ -66,7 +68,7 @@ export async function POST(request: Request) {
   const notified = await sendEmail(apiKey, {
     from,
     to: [to],
-    subject: `New case inquiry: ${name} (${issue || topic}, ${when.toLowerCase()})`,
+    subject: `New case inquiry: ${practicePage} - ${issue || topic}`,
     html,
     text,
     ...(email ? { reply_to: email } : {}),
