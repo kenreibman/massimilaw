@@ -1,6 +1,7 @@
 "use client";
 
 import StepForm, { type Step } from "./StepForm";
+import { usePathname } from "next/navigation";
 
 // Answers are in the person's own words (first person), the way intake quizzes at large
 // plaintiff firms ask them, and the follow-up depends on the first answer.
@@ -115,7 +116,8 @@ const STEPS: Step[] = [
   },
 ];
 
-export default function InquiryForm({ placement, practicePage, practiceSlug }: { placement: string; practicePage?: string; practiceSlug?: string }) {
+export default function InquiryForm({ placement, practiceSlug }: { placement: string; practiceSlug?: string }) {
+  const pathname = usePathname();
   const pageSteps = practiceSlug ? PAGE_QUESTIONS[practiceSlug] : undefined;
   const steps = pageSteps ? [pageSteps[0], pageSteps[1], pageSteps[2], STEPS[3], STEPS[4], STEPS[5], STEPS[6]] : STEPS;
   return (
@@ -135,10 +137,10 @@ export default function InquiryForm({ placement, practicePage, practiceSlug }: {
         source: v.source,
         topic: v.topic,
         // Only the follow-up that matches the topic (an earlier answer may linger after Back).
-        issue: v.topic === WORK ? v.work_issue : v.topic === POLICE ? v.police_issue : "",
+        issue: pageSteps ? v.issue : v.topic === WORK ? v.work_issue : v.topic === POLICE ? v.police_issue : "",
         practiceDetails: [v.work_status && `Work status: ${v.work_status}`, v.reported && `Reported: ${v.reported}`].filter(Boolean).join("\n"),
         when: v.when,
-        practicePage: practicePage || "Homepage",
+        submittedPath: pathname,
       })}
       submitParams={(v) => ({
         topic: v.topic || "Not answered",

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getPracticeArea } from "../../data/practiceAreas";
 import { escapeHtml, sendEmail } from "../../lib/email";
 
 const PHONE = "(646) 241-9800";
@@ -30,7 +31,10 @@ export async function POST(request: Request) {
   const topic = field(body.topic, 80) || "Not answered";
   const issue = field(body.issue, 120);
   const when = field(body.when, 60) || "Not answered";
-  const practicePage = field(body.practicePage, 120) || "Homepage";
+  const submittedPath = field(body.submittedPath, 160);
+  const practiceSlug = submittedPath.match(/^\/practice\/([a-z0-9-]+)\/?$/)?.[1];
+  const practiceArea = practiceSlug ? getPracticeArea(practiceSlug) : undefined;
+  const submittedFrom = practiceArea?.title || (submittedPath === "/" ? "Homepage" : submittedPath) || "Unknown page";
   const practiceDetails = field(body.practiceDetails, 500);
 
   if (!name || (!phone && !email) || !message) {
@@ -49,11 +53,11 @@ export async function POST(request: Request) {
   }
 
   const rows: [string, string][] = [
-    ["Practice page", practicePage],
+    ["Submitted from", submittedFrom],
     ["Name", name],
     ["Phone", phone || "-"],
     ["Email", email || "-"],
-    ["About", issue ? `${topic}: ${issue}` : topic],
+    ["About", issue && topic !== "Not answered" ? `${topic}: ${issue}` : issue || topic],
     ...(practiceDetails ? [["Additional details", practiceDetails] as [string, string]] : []),
     ["When", when],
     ["How they heard about you", source],
@@ -66,11 +70,13 @@ export async function POST(request: Request) {
     )
     .join("")}</table>`;
   const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
+  const subjectDetail = issue || field(body.topic, 80);
+  const subject = ["New case inquiry", submittedFrom, subjectDetail].filter(Boolean).join(" | ");
 
   const notified = await sendEmail(apiKey, {
     from,
     to: [to],
-    subject: `New case inquiry: ${practicePage} - ${issue || topic}`,
+    subject,
     html,
     text,
     ...(email ? { reply_to: email } : {}),
