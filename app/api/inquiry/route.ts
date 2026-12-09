@@ -35,7 +35,6 @@ export async function POST(request: Request) {
   const practiceSlug = submittedPath.match(/^\/practice\/([a-z0-9-]+)\/?$/)?.[1];
   const practiceArea = practiceSlug ? getPracticeArea(practiceSlug) : undefined;
   const submittedFrom = practiceArea?.title || (submittedPath === "/" ? "Homepage" : submittedPath) || "Unknown page";
-  const practiceDetails = field(body.practiceDetails, 500);
 
   if (!name || (!phone && !email) || !message) {
     return fail("Please add your name, a phone number or email, and a short description.", 400);
@@ -58,7 +57,6 @@ export async function POST(request: Request) {
     ["Phone", phone || "-"],
     ["Email", email || "-"],
     ["About", issue && topic !== "Not answered" ? `${topic}: ${issue}` : issue || topic],
-    ...(practiceDetails ? [["Additional details", practiceDetails] as [string, string]] : []),
     ["When", when],
     ["How they heard about you", source],
     ["What happened", message],

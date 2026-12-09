@@ -37,19 +37,6 @@ const SOURCES = [
 
 const PHONE = "(646) 241-9800";
 
-const PAGE_QUESTIONS: Record<string, Step[]> = {
-  "sexual-harassment": [
-    { id: "conduct", question: "What happened at work?", choices: { name: "issue", options: ["Unwanted sexual comments or advances", "Unwanted touching", "Pressure for dates or sexual favors", "Retaliation after I complained", "Something else"] }, validate: (v) => v.issue ? null : "Please pick one." },
-    { id: "work_status", question: "What is your work situation now?", choices: { name: "work_status", options: ["I still work there", "I left or was fired", "I'm on leave", "Something else"] }, validate: (v) => v.work_status ? null : "Please pick one." },
-    { id: "reported", question: "Did you tell anyone at work?", optional: true, choices: { name: "reported", options: ["Yes, a manager or HR", "Yes, someone else", "No", "I'd rather not say"] } },
-  ],
-  "workplace-harassment": [
-    { id: "conduct", question: "What kind of treatment are you facing?", choices: { name: "issue", options: ["Sexual comments or advances", "Bullying or repeated mistreatment", "Discrimination based on who I am", "Retaliation after I complained", "Something else"] }, validate: (v) => v.issue ? null : "Please pick one." },
-    { id: "work_status", question: "What is your work situation now?", choices: { name: "work_status", options: ["I still work there", "I left or was fired", "I'm on leave", "Something else"] }, validate: (v) => v.work_status ? null : "Please pick one." },
-    { id: "reported", question: "Did you report it to anyone at work?", optional: true, choices: { name: "reported", options: ["Yes, a manager or HR", "Yes, someone else", "No", "I'd rather not say"] } },
-  ],
-};
-
 const STEPS: Step[] = [
   {
     id: "topic",
@@ -116,13 +103,11 @@ const STEPS: Step[] = [
   },
 ];
 
-export default function InquiryForm({ placement, practiceSlug }: { placement: string; practiceSlug?: string }) {
+export default function InquiryForm({ placement }: { placement: string }) {
   const pathname = usePathname();
-  const pageSteps = practiceSlug ? PAGE_QUESTIONS[practiceSlug] : undefined;
-  const steps = pageSteps ? [pageSteps[0], pageSteps[1], pageSteps[2], STEPS[3], STEPS[4], STEPS[5], STEPS[6]] : STEPS;
   return (
     <StepForm
-      steps={steps}
+      steps={STEPS}
       endpoint="/api/inquiry"
       eventPrefix="form"
       eventParams={{ placement }}
@@ -137,8 +122,7 @@ export default function InquiryForm({ placement, practiceSlug }: { placement: st
         source: v.source,
         topic: v.topic,
         // Only the follow-up that matches the topic (an earlier answer may linger after Back).
-        issue: pageSteps ? v.issue : v.topic === WORK ? v.work_issue : v.topic === POLICE ? v.police_issue : "",
-        practiceDetails: [v.work_status && `Work status: ${v.work_status}`, v.reported && `Reported: ${v.reported}`].filter(Boolean).join("\n"),
+        issue: v.topic === WORK ? v.work_issue : v.topic === POLICE ? v.police_issue : "",
         when: v.when,
         submittedPath: pathname,
       })}
